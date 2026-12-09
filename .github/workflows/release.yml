@@ -31,6 +31,14 @@ jobs:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
 
+      # A manual run checks the hidden chats lock and the translation tables too, since this fork has no other CI.
+      - name: Test the messages lock and translations (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        run: ./gradlew :extensions:instagram:testDebugUnitTest --tests '*MessagesLockTest' --tests '*L10nCatalogTest'
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
+
       - name: Write SHA256SUMS.txt
         working-directory: patches/build/release
         run: |

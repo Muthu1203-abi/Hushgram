@@ -111,12 +111,20 @@ public final class HiddenChats {
         return revealed;
     }
 
+    /** When the hidden chats last started showing, in uptime. */
+    private static volatile long revealedAt;
+
+    static long revealedAt() {
+        return revealedAt;
+    }
+
     /** The inbox shows the hidden chats by themselves, until {@link #conceal}. */
     static void reveal() {
         synchronized (pagers) {
             asked = 0;
             askedAt = -1;
         }
+        revealedAt = android.os.SystemClock.uptimeMillis();
         revealed = true;
         ChatGroups.left();
         changedSoon();

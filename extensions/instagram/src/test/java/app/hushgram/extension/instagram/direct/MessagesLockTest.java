@@ -1554,6 +1554,39 @@ public class MessagesLockTest {
         }
     }
 
+    /**
+     * Hidden chats show only while you stay on them (Muthu build): a hidden chat opened from the list
+     * keeps them, another tab or a swipe away from the inbox brings every chat back at once, and so
+     * does leaving Instagram, whatever Lock again says.
+     */
+    @Test
+    public void hiddenChatsGoOnceTheInboxIsLeft() {
+        try {
+            Settings.LOCK_MESSAGES.resetToDefault();
+            HiddenChats.add(ALICE, "Alice");
+            Activity inbox = inbox().get();
+
+            HiddenChats.reveal();
+            MessagesLock.check(focused().get());
+            assertTrue("the inbox may still be sliding in", HiddenChats.revealed());
+
+            ShadowLooper.idleMainLooper(MessagesLock.REVEAL_SETTLE_MS + 1, TimeUnit.MILLISECONDS);
+            MessagesLock.check(inbox);
+            assertTrue("still on the inbox", HiddenChats.revealed());
+            MessagesLock.check(chat("Alice"));
+            assertTrue("a hidden chat opened from the list keeps them", HiddenChats.revealed());
+
+            MessagesLock.check(focused().get());
+            assertFalse("another tab: every chat is back", HiddenChats.revealed());
+
+            HiddenChats.reveal();
+            MessagesLock.left();
+            assertFalse("left Instagram: every chat is back at once", HiddenChats.revealed());
+        } finally {
+            HiddenChats.resetForTests();
+        }
+    }
+
     @Test
     public void aChatLeavingTheFrontIsForgottenButOnlyByItself() {
         Object first = new Object();
