@@ -32,6 +32,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
 
       # A manual run checks the hidden chats lock, the glass tab bar and the translation tables too, since this fork has no other CI.
+      # Robolectric's SDK 37 sandbox needs Java 21; the bundle itself still builds on 17.
+      - name: Set up Java 21 for the unit tests (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
       - name: Test the messages lock, glass and translations (manual run)
         if: github.event_name == 'workflow_dispatch'
         run: |
