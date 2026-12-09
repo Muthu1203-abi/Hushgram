@@ -49,6 +49,10 @@ jobs:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
 
+      - name: Show why unit tests failed (manual run)
+        if: failure() && github.event_name == 'workflow_dispatch'
+        run: grep -h -A12 '<failure' extensions/instagram/build/test-results/testDebugUnitTest/*.xml patches/build/test-results/test/*.xml 2>/dev/null | cut -c1-1500 | head -150 || true
+
       - name: Write SHA256SUMS.txt
         working-directory: patches/build/release
         run: |
