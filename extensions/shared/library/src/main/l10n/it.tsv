@@ -3887,3 +3887,9 @@ A click each time the highlight moves to another tab, even with the phone's touc
 Toasts above the tab bar	Avvisi sopra la barra delle schede
 # context: Tab bar settings: description of Toasts above the tab bar (#1084). Saved is the toast a finished download shows; Glass tab bar is the switch of that name
 HushGram's own short messages, like Saved, show just above the tab bar and look like it. They're glass with Glass tab bar on and take the bar's colors with it off. Screens with no tab bar and Instagram's own messages keep the usual spot.	I messaggi brevi di HushGram, come «Salvati», compaiono appena sopra la barra delle schede e hanno il suo aspetto. Con «Barra delle schede di vetro» attiva sono di vetro, altrimenti prendono i colori della barra. Le schermate senza barra delle schede e i messaggi di Instagram restano al solito posto.
+Developer option names	Nomi delle opzioni sviluppatore
+The mapping file for this Instagram version is missing. Download it to show setting names in MetaConfig?	Manca il file di mappatura per questa versione di Instagram. Scaricarlo per mostrare i nomi delle impostazioni in MetaConfig?
+Couldn't download the mapping for this Instagram version. Try again later.	Impossibile scaricare la mappatura per questa versione di Instagram. Riprova più tardi.
+Mapping downloaded. Restart Instagram to show the names in MetaConfig.	Mappatura scaricata. Riavvia Instagram per vedere i nomi in MetaConfig.
+Restart	Riavvia
+Later	Più tardi
