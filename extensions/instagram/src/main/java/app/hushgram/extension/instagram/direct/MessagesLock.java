@@ -205,7 +205,7 @@ public final class MessagesLock {
     /** A collection's lock is coming off from its long press, so the ask being put up names it. */
     private static boolean collectionAsked;
     /** What the activity in front was last told about the recent apps picture, and when. */
-    private static Boolean keptOutOfRecents;
+    static Boolean keptOutOfRecents;
     private static long toldRecentsAt;
     private static WeakReference<Activity> watched = new WeakReference<>(null);
     private static ViewTreeObserver.OnPreDrawListener drawListener;
@@ -817,7 +817,8 @@ public final class MessagesLock {
                 long now = SystemClock.elapsedRealtime();
                 boolean wantsName = ChatLocks.wantsName() || CollectionLocks.wantsName();
                 if (!wantsName || now - idleLookedAt < IDLE_LOOK_MS) {
-                    keepOutOfRecents(activity, false);
+                    // Hidden chats on screen stay out of the recent apps picture (Muthu build).
+                    keepOutOfRecents(activity, HiddenChats.revealed());
                     if (askedAt == 0) askedThisTime = false;
                     return;
                 }
@@ -857,7 +858,8 @@ public final class MessagesLock {
             if (chat) ChatLocks.learnName(anchor(activity, window, CHAT_ROOT));
             // A chat or a collection on the list stays out of the recent apps picture while it's open, too.
             boolean listedOpen = chat && !chatLock && ChatLocks.currentListed() || collectionListed && !collectionLock;
-            keepOutOfRecents(activity, !lock && !chatLock && !collectionLock && (guarded || listedOpen));
+            keepOutOfRecents(activity, HiddenChats.revealed()
+                    || !lock && !chatLock && !collectionLock && (guarded || listedOpen));
             if (!(lock && guarded) && !(chatLock && chat) && !collectionLock) {
                 // Asked again the next time the messages show, unless a prompt is still up.
                 if (askedAt == 0) askedThisTime = false;

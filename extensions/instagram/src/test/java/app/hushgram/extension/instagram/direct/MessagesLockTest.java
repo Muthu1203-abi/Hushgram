@@ -1596,6 +1596,11 @@ public class MessagesLockTest {
             View rows = inbox.findViewById(LIST);
 
             HiddenChats.reveal();
+            MessagesLock.check(inbox);
+            assertEquals("the hidden chats stay out of the recent apps picture", Boolean.TRUE, MessagesLock.keptOutOfRecents);
+            if (Build.VERSION.SDK_INT < 33) {
+                assertTrue((inbox.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) != 0);
+            }
             ShadowLooper.idleMainLooper(MessagesLock.REVEAL_SETTLE_MS + 1, TimeUnit.MILLISECONDS);
             MessagesLock.check(focused().get());
             assertFalse("another tab: every chat is back", HiddenChats.revealed());
@@ -1609,6 +1614,7 @@ public class MessagesLockTest {
 
             MessagesLock.check(inbox);
             assertEquals("staying on the inbox clears nothing", 1f, rows.getAlpha(), 0f);
+            assertEquals("every chat back: the recent apps picture may show the inbox again", Boolean.FALSE, MessagesLock.keptOutOfRecents);
 
             HiddenChats.reveal();
             MessagesLock.left();
