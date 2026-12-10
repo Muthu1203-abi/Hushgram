@@ -126,6 +126,7 @@ public final class HiddenChats {
         }
         revealedAt = android.os.SystemClock.uptimeMillis();
         revealed = true;
+        HiddenChatsDot.clear();
         ChatGroups.left();
         changedSoon();
     }
@@ -255,6 +256,7 @@ public final class HiddenChats {
             View view = view();
             remember(holder, summaries, view);
             if (summaries == null || summaries.isEmpty()) return summaries;
+            HiddenChatsDot.order(summaries, view.hidden);
             List<Object> rows = drawnRows(summaries, view, true);
             pageIn(summaries, view);
             return rows;
@@ -908,6 +910,7 @@ public final class HiddenChats {
         redrawer = HiddenChats::redraw;
         parsed = null;
         revealed = false;
+        HiddenChatsDot.resetForTests();
         ChatGroups.resetForTests();
         synchronized (drawn) {
             drawn.clear();

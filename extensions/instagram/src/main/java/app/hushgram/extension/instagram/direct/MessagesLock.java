@@ -808,6 +808,7 @@ public final class MessagesLock {
             View decor = activity.getWindow().getDecorView();
             ViewGroup window = (ViewGroup) decor;
             concealOffInbox(activity, window);
+            HiddenChatsDot.paint(activity);
             if (!switchedOn() && !ChatLocks.any() && !CollectionLocks.any() && !anyCover(window)) {
                 // Nothing to cover and nothing to take down. Before every frame, all that's left
                 // is learning the open chat's name for Lock a chat, and that walks the whole window,
