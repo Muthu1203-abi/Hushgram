@@ -710,7 +710,7 @@ public final class MessagesLock {
         // A chat group shown by itself goes back to all chats (discussion #838).
         ChatGroups.left();
         // Hidden chats go at once, whatever Lock again says: back from recent apps shows every chat.
-        HiddenChats.conceal();
+        if (HiddenChats.conceal()) concealedAway = true;
         long delay = open ? lockDelay() : 0;
         if (delay > 0) {
             leftAt = SystemClock.elapsedRealtime();
@@ -985,14 +985,37 @@ public final class MessagesLock {
      * chat opened from the list keeps them, so back from it the list is still there.
      */
     private static void concealOffInbox(Activity activity, ViewGroup window) {
-        if (!HiddenChats.revealed() || SystemClock.uptimeMillis() - HiddenChats.revealedAt() < REVEAL_SETTLE_MS) return;
         int list = id(activity, INBOX_LIST);
+        if (concealedAway && !HiddenChats.revealed()) backOnInbox(window, list);
+        if (!HiddenChats.revealed() || SystemClock.uptimeMillis() - HiddenChats.revealedAt() < REVEAL_SETTLE_MS) return;
         int bar = id(activity, INBOX_BAR);
         int chat = id(activity, CHAT_ROOT);
         // An Instagram that names none of them can't say where you are, so nothing is hidden on a guess.
         if (list == 0 && bar == 0 && chat == 0) return;
         if (visible(window, list) || visible(window, bar) || visible(window, chat)) return;
-        HiddenChats.conceal();
+        if (HiddenChats.conceal()) concealedAway = true;
+    }
+
+    /** The hidden chats went while the inbox was away, and it hasn't shown since. */
+    static volatile boolean concealedAway;
+
+    /** How long the inbox's rows stay clear when it comes back, while they're drawn without the hidden chats. */
+    static final long RETURN_CLEAR_MS = 350;
+
+    /**
+     * The inbox is back after the hidden chats went while it was away (Muthu build). Instagram may
+     * have dropped the redraw sent to it off screen and kept the hidden chats' rows, which then showed
+     * for a moment until its next refresh. Its rows are drawn again now, and kept clear meanwhile, so
+     * the hidden chats never show.
+     */
+    private static void backOnInbox(ViewGroup window, int list) {
+        if (list == 0 || !visible(window, list)) return;
+        concealedAway = false;
+        View rows = showing(window, list);
+        if (rows == null) return;
+        rows.setAlpha(0f);
+        HiddenChats.drawAgain();
+        rows.postDelayed(() -> rows.setAlpha(1f), RETURN_CLEAR_MS);
     }
 
     /** Whether a view with [id] shows a part of itself in [window]; false for an id Instagram doesn't have. */
@@ -1678,6 +1701,7 @@ public final class MessagesLock {
 
     /** Back to how a fresh start finds it. */
     static void resetForTests() {
+        concealedAway = false;
         open = false;
         openFor = null;
         askedChat = null;

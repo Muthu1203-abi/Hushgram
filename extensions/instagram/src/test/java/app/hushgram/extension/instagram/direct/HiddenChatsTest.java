@@ -570,6 +570,22 @@ public class HiddenChatsTest {
     }
 
     @Test
+    public void theInboxComingBackIsDrawnAgainEvenWithNothingChanged() {
+        HiddenChats.add(ALICE, "Alice");
+        Object inbox = new Object();
+        assertEquals(Arrays.asList(BOB, "7"), ids(HiddenChats.inbox(inbox, list(ALICE, BOB, "7"))));
+        redrawn.clear();
+
+        HiddenChats.changed();
+        assertTrue("nothing changed, so nothing is drawn", redrawn.isEmpty());
+
+        HiddenChats.drawAgain();
+        assertEquals("a holder that dropped the last redraw gets its rows again", 1, redrawn.size());
+        assertSame(inbox, redrawn.get(0)[0]);
+        assertEquals(Arrays.asList(BOB, "7"), ids(rows(0)));
+    }
+
+    @Test
     public void untickingAChatDrawsTheInboxAgainAtOnce() {
         HiddenChats.add(ALICE, "Alice");
         HiddenChats.add(BOB, "Bob");

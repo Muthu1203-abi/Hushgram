@@ -473,6 +473,19 @@ public final class HiddenChats {
      * listener or timer is left behind: this runs once for each change and is done.
      */
     static void changed() {
+        changed(false);
+    }
+
+    /**
+     * Hands every inbox holder Instagram still has its rows as they are now, changed or not (Muthu build).
+     * A holder that was off screen when the hidden chats went may have dropped that redraw and still
+     * holds them, so the inbox coming back asks for this.
+     */
+    static void drawAgain() {
+        changed(true);
+    }
+
+    private static void changed(boolean again) {
         try {
             if (!Utils.settingsReady() || HushgramPause.isPaused()) return;
             List<Object> holders = new ArrayList<>();
@@ -490,11 +503,11 @@ public final class HiddenChats {
                         continue;
                     }
                     if (longest == null || one.summaries.size() > longest.size()) longest = one.summaries;
-                    if (one.view.equals(now)) continue;
+                    if (!again && one.view.equals(now)) continue;
                     List<Object> before = drawnRows(one.summaries, one.view, false);
                     List<Object> after = drawnRows(one.summaries, now, false);
                     one.view = now;
-                    if (sameRows(before, after)) continue;
+                    if (!again && sameRows(before, after)) continue;
                     holders.add(holder);
                     lists.add(after);
                 }
