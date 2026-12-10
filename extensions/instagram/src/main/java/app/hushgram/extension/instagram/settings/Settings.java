@@ -1346,6 +1346,17 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushgram_double_tap_hidden_chats", FALSE);
 
     /**
+     * A red dot on Messages' buttons while a hidden chat has a message you haven't seen
+     * ({@link app.hushgram.extension.instagram.direct.HiddenChatsDot}, Muthu build). On to start.
+     */
+    public static final BooleanSetting HIDDEN_CHATS_DOT =
+            new BooleanSetting("hushgram_hidden_chats_dot", TRUE);
+
+    /** Whether a hidden chat has a message you haven't seen. Kept on the phone, never in a backup. */
+    public static final BooleanSetting HIDDEN_CHATS_NEW =
+            new BooleanSetting("hushgram_hidden_chats_new", FALSE, false, false);
+
+    /**
      * Groups of chats you name yourself, kept on the phone
      * ({@link app.hushgram.extension.instagram.direct.ChatGroups}, discussion #838): a chat's long
      * press menu files it in one, a chat in a group leaves the main inbox, and a long press on

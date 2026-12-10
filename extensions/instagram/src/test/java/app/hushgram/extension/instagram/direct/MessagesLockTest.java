@@ -1588,6 +1588,43 @@ public class MessagesLockTest {
     }
 
     @Test
+    public void theInboxBackFromAnotherTabNeverFlashesTheHiddenChats() {
+        try {
+            Settings.LOCK_MESSAGES.resetToDefault();
+            HiddenChats.add(ALICE, "Alice");
+            Activity inbox = inbox().get();
+            View rows = inbox.findViewById(LIST);
+
+            HiddenChats.reveal();
+            MessagesLock.check(inbox);
+            assertEquals("the hidden chats stay out of the recent apps picture", Boolean.TRUE, MessagesLock.keptOutOfRecents);
+            if (Build.VERSION.SDK_INT < 33) {
+                assertTrue((inbox.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) != 0);
+            }
+            ShadowLooper.idleMainLooper(MessagesLock.REVEAL_SETTLE_MS + 1, TimeUnit.MILLISECONDS);
+            MessagesLock.check(focused().get());
+            assertFalse("another tab: every chat is back", HiddenChats.revealed());
+            assertTrue(MessagesLock.concealedAway);
+
+            MessagesLock.check(inbox);
+            assertFalse("back on the inbox, once", MessagesLock.concealedAway);
+            assertEquals("its rows stay clear while they're drawn again", 0f, rows.getAlpha(), 0f);
+            ShadowLooper.idleMainLooper(MessagesLock.RETURN_CLEAR_MS + 1, TimeUnit.MILLISECONDS);
+            assertEquals("and show again after", 1f, rows.getAlpha(), 0f);
+
+            MessagesLock.check(inbox);
+            assertEquals("staying on the inbox clears nothing", 1f, rows.getAlpha(), 0f);
+            assertEquals("every chat back: the recent apps picture may show the inbox again", Boolean.FALSE, MessagesLock.keptOutOfRecents);
+
+            HiddenChats.reveal();
+            MessagesLock.left();
+            assertTrue("back from recent apps is drawn again too", MessagesLock.concealedAway);
+        } finally {
+            HiddenChats.resetForTests();
+        }
+    }
+
+    @Test
     public void aChatLeavingTheFrontIsForgottenButOnlyByItself() {
         Object first = new Object();
         Object second = new Object();
