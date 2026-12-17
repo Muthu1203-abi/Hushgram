@@ -2,8 +2,8 @@
   "note": "The last commit of SysAdminDoc/HushGram whose changes are in this repository. The next sync applies upstream's diff from 'synced_commit' to its main onto this repository's main.",
   "upstream": "https://github.com/SysAdminDoc/HushGram",
   "first_import_base": "b434aa596",
-  "synced_commit": "58f9c0f93522d807a7d26ef5876c9008c6522642",
-  "synced_on": "2026-12-14",
+  "synced_commit": "e596b7d5b91026f2fd48e169fc36df67af8b0f99",
+  "synced_on": "2026-12-17",
   "kept_custom": [
     "Liquid Glass navigation bar (app/southstar21/.../liquidglass) replaces upstream's Glass tab bar patch and its settings",
     "Settings header: Liquid Glass card, default name Muthu12",

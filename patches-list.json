@@ -1,5 +1,5 @@
 {
-  "version": "v0.0.24",
+  "version": "v0.0.26",
   "appNames": {
     "com.instagram.android": "Instagram"
   },
@@ -16,7 +16,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -31,10 +31,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -53,7 +55,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -68,10 +70,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -90,7 +94,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -105,10 +109,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -127,7 +133,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -142,10 +148,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -164,7 +172,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -179,10 +187,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -201,7 +211,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -216,10 +226,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -238,7 +250,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -253,10 +265,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -275,7 +289,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -290,10 +304,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -312,7 +328,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -327,10 +343,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -349,7 +367,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -364,10 +382,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -386,7 +406,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -401,10 +421,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -423,7 +445,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -438,10 +460,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -462,7 +486,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -477,10 +501,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -499,7 +525,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -514,10 +540,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -536,7 +564,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -551,10 +579,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -573,7 +603,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -588,10 +618,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -610,7 +642,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -625,10 +657,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -647,7 +681,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -662,10 +696,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -684,7 +720,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -699,10 +735,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -721,7 +759,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -736,10 +774,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -758,7 +798,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -773,10 +813,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -795,7 +837,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -810,10 +852,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -832,7 +876,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -847,10 +891,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -869,7 +915,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -884,10 +930,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -906,7 +954,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -921,10 +969,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -943,7 +993,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -958,10 +1008,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -980,7 +1032,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -995,10 +1047,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1017,7 +1071,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1032,10 +1086,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1056,7 +1112,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1071,10 +1127,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1093,7 +1151,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1108,10 +1166,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1130,7 +1190,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1145,10 +1205,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1167,7 +1229,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1182,10 +1244,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1204,7 +1268,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1219,10 +1283,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1241,7 +1307,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1256,10 +1322,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1278,7 +1346,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1293,10 +1361,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1315,7 +1385,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1330,47 +1400,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
-              }
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Double tap the top of a reel to share",
-      "description": "A double tap near the top of a reel opens its share sheet instead of liking it, in clear mode too. Starts off. Turn it on in HushGram settings > Reels.",
-      "category": "Interaction",
-      "use": true,
-      "dependencies": [
-        "BytecodePatch",
-        "HushGram settings"
-      ],
-      "compatiblePackages": {
-        "com.instagram.android": [
-          "458.0.0.58.163"
-        ]
-      },
-      "compatibility": [
-        {
-          "name": "Instagram",
-          "packageName": "com.instagram.android",
-          "description": null,
-          "appIconColor": 14757996,
-          "signatures": [
-            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
-            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
-          ],
-          "targets": [
-            {
-              "version": "458.0.0.58.163",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1389,7 +1424,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1404,10 +1439,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1427,7 +1464,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1442,10 +1479,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1464,7 +1503,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1479,10 +1518,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1502,7 +1543,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1517,10 +1558,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1539,7 +1582,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1554,10 +1597,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1576,7 +1621,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1591,10 +1636,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1613,7 +1660,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1628,10 +1675,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1650,7 +1699,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1665,10 +1714,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1687,7 +1738,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1702,10 +1753,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1724,7 +1777,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1739,10 +1792,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1761,7 +1816,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1776,10 +1831,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1798,7 +1855,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1813,10 +1870,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1835,7 +1894,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1850,10 +1909,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1872,7 +1933,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1887,10 +1948,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1910,7 +1973,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1925,10 +1988,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1947,7 +2012,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1962,10 +2027,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -1984,7 +2051,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -1999,10 +2066,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2021,7 +2090,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2036,10 +2105,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2058,7 +2129,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2073,10 +2144,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2095,7 +2168,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2110,10 +2183,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2132,7 +2207,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2147,10 +2222,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2169,7 +2246,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2184,10 +2261,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2206,7 +2285,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2221,10 +2300,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2243,7 +2324,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2258,10 +2339,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2280,7 +2363,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2295,10 +2378,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2317,7 +2402,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2332,10 +2417,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2354,7 +2441,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2369,10 +2456,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2391,7 +2480,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2406,10 +2495,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2428,7 +2519,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2443,10 +2534,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2465,7 +2558,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2480,10 +2573,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2502,7 +2597,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2517,10 +2612,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2539,7 +2636,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2554,10 +2651,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2576,7 +2675,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2591,10 +2690,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2613,7 +2714,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2628,10 +2729,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2650,7 +2753,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2665,10 +2768,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2687,7 +2792,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2702,10 +2807,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2724,7 +2831,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2739,10 +2846,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2761,7 +2870,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2776,10 +2885,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2798,7 +2909,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2813,10 +2924,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2835,7 +2948,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2850,10 +2963,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2872,7 +2987,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2887,10 +3002,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2909,7 +3026,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2924,10 +3041,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2946,7 +3065,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2961,10 +3080,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -2983,7 +3104,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -2998,10 +3119,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3020,7 +3143,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3035,10 +3158,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3057,7 +3182,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3072,10 +3197,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3094,7 +3221,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3109,10 +3236,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3131,7 +3260,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3146,10 +3275,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3168,7 +3299,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3183,10 +3314,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3205,7 +3338,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3220,10 +3353,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3242,7 +3377,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3257,10 +3392,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3279,7 +3416,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3294,10 +3431,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3316,7 +3455,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3331,10 +3470,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3353,7 +3494,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3368,10 +3509,51 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide the Share button",
+      "description": "Takes the Share button and its count off posts in your feed and off reels. Starts off. Turn it on in HushGram settings > Sharing.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushGram settings"
+      ],
+      "compatiblePackages": {
+        "com.instagram.android": [
+          "459.0.0.47.68"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Instagram",
+          "packageName": "com.instagram.android",
+          "description": null,
+          "appIconColor": 14757996,
+          "signatures": [
+            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+          ],
+          "targets": [
+            {
+              "version": "459.0.0.47.68",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3390,7 +3572,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3405,10 +3587,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3427,7 +3611,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3442,10 +3626,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3464,7 +3650,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3479,10 +3665,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3501,7 +3689,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3516,10 +3704,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3538,7 +3728,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3553,10 +3743,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3575,7 +3767,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3590,10 +3782,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3612,7 +3806,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3627,10 +3821,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3649,7 +3845,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3664,10 +3860,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3686,7 +3884,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3701,10 +3899,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3723,7 +3923,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3738,10 +3938,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3760,7 +3962,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3775,10 +3977,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3798,7 +4002,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3813,10 +4017,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3834,7 +4040,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3849,16 +4055,85 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
         }
       ],
       "options": []
+    },
+    {
+      "name": "Install next to Instagram",
+      "description": "Installs this build as a second Instagram beside your normal one, with its own data and sign-in. Pick its package name and app name in the patch's options, and whether its icon gets a HushGram badge. Works as soon as you patch it in, with no switch.",
+      "category": "Updates",
+      "use": false,
+      "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": {
+        "com.instagram.android": [
+          "459.0.0.47.68"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Instagram",
+          "packageName": "com.instagram.android",
+          "description": null,
+          "appIconColor": 14757996,
+          "signatures": [
+            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+          ],
+          "targets": [
+            {
+              "version": "459.0.0.47.68",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "The second Instagram's package. Each part starts with a letter, with dots between the parts, and it can't be Instagram's own.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.instagram.android.hush",
+          "values": null
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "The name under the second Instagram's icon. It starts with a letter and holds up to 50 characters.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "Instagram Clone",
+          "values": null
+        },
+        {
+          "key": "markIcon",
+          "title": "Mark the icon",
+          "description": "Puts a small HushGram badge on the second Instagram's home screen icon, so the two are easy to tell apart. Instagram's other icons you can pick in its settings get it too.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Jump a profile's posts to a date",
@@ -3871,7 +4146,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3886,10 +4161,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3908,7 +4185,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3923,10 +4200,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3945,7 +4224,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3960,10 +4239,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -3982,7 +4263,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -3997,10 +4278,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4019,7 +4302,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4034,10 +4317,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4056,7 +4341,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4071,10 +4356,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4093,7 +4380,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4108,10 +4395,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4130,7 +4419,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4145,10 +4434,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4167,7 +4458,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4182,10 +4473,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4205,7 +4498,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4220,10 +4513,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4242,7 +4537,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4257,10 +4552,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4279,7 +4576,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4294,10 +4591,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4316,7 +4615,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4331,10 +4630,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4353,7 +4654,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4368,10 +4669,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4390,7 +4693,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4405,10 +4708,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4427,7 +4732,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4442,10 +4747,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4464,7 +4771,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4479,10 +4786,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4501,7 +4810,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4516,10 +4825,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4538,7 +4849,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4553,10 +4864,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4575,7 +4888,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4590,10 +4903,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4612,7 +4927,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4627,10 +4942,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4649,7 +4966,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4664,10 +4981,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4686,7 +5005,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4701,10 +5020,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4723,7 +5044,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4738,10 +5059,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4760,7 +5083,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4775,10 +5098,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4798,7 +5123,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4813,10 +5138,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4835,7 +5162,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4850,47 +5177,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
-              }
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Open developer options",
-      "description": "Long-press the Home tab to open Instagram's developer options. Changes there can affect Instagram's behavior for this account. Turn on in HushGram settings. Starts on.",
-      "category": "Settings",
-      "use": false,
-      "dependencies": [
-        "BytecodePatch",
-        "HushGram settings"
-      ],
-      "compatiblePackages": {
-        "com.instagram.android": [
-          "458.0.0.58.163"
-        ]
-      },
-      "compatibility": [
-        {
-          "name": "Instagram",
-          "packageName": "com.instagram.android",
-          "description": null,
-          "appIconColor": 14757996,
-          "signatures": [
-            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
-            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
-          ],
-          "targets": [
-            {
-              "version": "458.0.0.58.163",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4909,7 +5201,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4924,10 +5216,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4946,7 +5240,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4961,10 +5255,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -4983,7 +5279,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -4998,10 +5294,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5021,7 +5319,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5036,10 +5334,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5058,7 +5358,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5073,10 +5373,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5095,7 +5397,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5110,10 +5412,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5132,7 +5436,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5147,10 +5451,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5169,7 +5475,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5184,10 +5490,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5207,7 +5515,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5222,10 +5530,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5244,7 +5554,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5259,10 +5569,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5281,7 +5593,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5296,10 +5608,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5318,7 +5632,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5333,10 +5647,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5355,7 +5671,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5370,10 +5686,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5393,7 +5711,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5408,10 +5726,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5430,7 +5750,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5445,10 +5765,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5467,7 +5789,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5482,10 +5804,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5504,7 +5828,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5519,10 +5843,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5541,7 +5867,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5556,10 +5882,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5578,7 +5906,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5593,10 +5921,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5615,7 +5945,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5630,10 +5960,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5652,7 +5984,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5667,10 +5999,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5689,7 +6023,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5704,10 +6038,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5726,7 +6062,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5741,10 +6077,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5763,7 +6101,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5778,10 +6116,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5800,7 +6140,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5815,10 +6155,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5837,7 +6179,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5852,10 +6194,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5874,7 +6218,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5889,10 +6233,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5911,7 +6257,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5926,10 +6272,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5949,7 +6297,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -5964,10 +6312,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -5986,7 +6336,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6001,10 +6351,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6023,7 +6375,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6038,10 +6390,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6060,7 +6414,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6075,10 +6429,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6097,7 +6453,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6112,10 +6468,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6134,7 +6492,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6149,10 +6507,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6171,7 +6531,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6186,10 +6546,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6208,7 +6570,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6223,10 +6585,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6245,7 +6609,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6260,10 +6624,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6282,7 +6648,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6297,10 +6663,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6319,7 +6687,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6334,10 +6702,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6356,7 +6726,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6371,10 +6741,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6393,7 +6765,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6408,10 +6780,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6430,7 +6804,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6445,10 +6819,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6467,7 +6843,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6482,10 +6858,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6504,7 +6882,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6519,10 +6897,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6541,7 +6921,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6556,10 +6936,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6578,7 +6960,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6593,10 +6975,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6615,7 +6999,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6630,10 +7014,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6652,7 +7038,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6667,10 +7053,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6689,7 +7077,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6704,10 +7092,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6726,7 +7116,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6741,10 +7131,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6763,7 +7155,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6778,10 +7170,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6800,7 +7194,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6815,10 +7209,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6837,7 +7233,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6852,10 +7248,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6874,7 +7272,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6889,10 +7287,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6911,7 +7311,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6926,10 +7326,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6948,7 +7350,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -6963,10 +7365,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -6985,7 +7389,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7000,10 +7404,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7022,7 +7428,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7037,10 +7443,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7059,7 +7467,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7074,10 +7482,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7096,7 +7506,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7111,10 +7521,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7133,7 +7545,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7148,10 +7560,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7170,7 +7584,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7185,10 +7599,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7207,7 +7623,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7222,10 +7638,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7244,7 +7662,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7259,10 +7677,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7281,7 +7701,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7296,10 +7716,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7318,7 +7740,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7333,10 +7755,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7355,7 +7779,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7370,10 +7794,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7383,7 +7809,7 @@
     },
     {
       "name": "Swipe through liked reels",
-      "description": "A reel you open from Likes in Your activity swipes through the reels you liked, newest first as Likes shows them, instead of ones Instagram picks, and stops at the last one. Photos and carousels open as before. Starts off. Turn it on in HushGram settings > Reels.",
+      "description": "A reel you open from Likes in Your activity swipes through the reels you liked, in the order Likes shows them, instead of ones Instagram picks, and stops at the last one it has loaded. Photos and carousels open as before. Starts off. Turn it on in HushGram settings > Reels.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -7392,7 +7818,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7407,10 +7833,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7429,7 +7857,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7444,10 +7872,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7466,7 +7896,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7481,10 +7911,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7503,7 +7935,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7518,10 +7950,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7540,7 +7974,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7555,10 +7989,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7577,7 +8013,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7592,10 +8028,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7614,7 +8052,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7629,49 +8067,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
-              }
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Translate chat messages",
-      "description": "Adds Translate to the menu you get when you hold a chat message with text. It opens Google Translate's pop-up over the chat, or Google Translate on the web into Tamil without the Translate app. Turn it off in HushGram settings > Messages.",
-      "category": "Messages",
-      "use": true,
-      "dependencies": [
-        "BytecodePatch",
-        "Chat history tools",
-        "Copy links from chat buttons",
-        "HushGram settings"
-      ],
-      "compatiblePackages": {
-        "com.instagram.android": [
-          "458.0.0.58.163"
-        ]
-      },
-      "compatibility": [
-        {
-          "name": "Instagram",
-          "packageName": "com.instagram.android",
-          "description": null,
-          "appIconColor": 14757996,
-          "signatures": [
-            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
-            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
-          ],
-          "targets": [
-            {
-              "version": "458.0.0.58.163",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7690,7 +8091,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7705,10 +8106,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7727,7 +8130,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7742,10 +8145,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7764,7 +8169,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7779,10 +8184,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7801,7 +8208,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7816,10 +8223,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7838,7 +8247,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7853,10 +8262,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7875,7 +8286,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7890,10 +8301,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7912,7 +8325,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7927,10 +8340,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7949,7 +8364,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -7964,10 +8379,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -7986,7 +8403,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -8001,10 +8418,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -8023,7 +8442,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -8038,10 +8457,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
@@ -8060,7 +8481,7 @@
       ],
       "compatiblePackages": {
         "com.instagram.android": [
-          "458.0.0.58.163"
+          "459.0.0.47.68"
         ]
       },
       "compatibility": [
@@ -8075,10 +8496,12 @@
           ],
           "targets": [
             {
-              "version": "458.0.0.58.163",
+              "version": "459.0.0.47.68",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 386421780
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
               }
             }
           ]
