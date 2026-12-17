@@ -325,26 +325,3 @@ internal fun BytecodePatchContext.hideComposerGifs(plan: ComposerPlan) = discove
         """,
     )
 }
-
-/**
- * Takes GIFs and stickers out of a post's comments and off the comment box (#511). See CommentGifs in
- * the extension. In the default selection with its switch off.
- */
-@Suppress("unused")
-val hideCommentGifsPatch = bytecodePatch(
-    name = "Hide GIFs in comments",
-    description = "Takes GIFs and stickers out of comments, and the GIF button off the comment box. " +
-        "A comment with words keeps them. One that's only a GIF goes, along with its replies. Starts off. " +
-        "Turn it on in HushGram settings > Comments.",
-) {
-    category("Comments")
-    dependsOn(settingsPatch, instagramExtensionPatch)
-    compatibleWith(*AppCompatibilities.instagram())
-
-    execute {
-        requireStatusMethod(COMMENT_GIFS_STATUS)
-        findCommentRowOrWarn()?.let { hideCommentRowGifs(it) }
-        findComposerOrWarn()?.let { hideComposerGifs(it) }
-        enableStatus(COMMENT_GIFS_STATUS)
-    }
-}

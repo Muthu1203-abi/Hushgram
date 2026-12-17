@@ -106,39 +106,6 @@ internal const val BUTTON_ROLE = "android.widget.Button"
 /** How far before a tree read its hash may be loaded, for a branch or two in between. */
 private const val HASH_REACH = 4
 
-/**
- * Takes the Repost button off posts and reels. In the default selection with its switch off:
- * reposting is one of Instagram's features, so leaving it out is the user's pick.
- */
-@Suppress("unused")
-val hideRepostButtonPatch = bytecodePatch(
-    name = "Hide the Repost button",
-    description = "Takes the Repost button and its count off posts and reels, so nothing gets reposted by " +
-        "mistake. Share still works. Starts off. Turn it on in HushGram settings > Sharing.",
-) {
-    category("Interaction")
-    dependsOn(settingsPatch, instagramExtensionPatch)
-    compatibleWith(*AppCompatibilities.instagram())
-
-    execute {
-        requireStatusMethod("repostButton")
-        // Everything is found and checked before the first change.
-        val feedState = findFeedRepostState()
-        val sites = findRepostSites()
-        val feedUfi = findFeedUfiSite()
-        val component = findFeedRepostComponent()
-        requireSeparateMethods(repostHookMethods(feedState, sites, feedUfi, component), readsBeforeWrites(feedState, sites))
-        val hideState = prepareFeedState(feedState)
-        val hideUfi = prepareFeedUfi(feedUfi)
-        val hideComponent = prepareFeedComponent(component)
-        hideState()
-        guardRepostSites(sites)
-        sites.reads.groupBy { Triple(it.type, it.name, it.parameters) }.values.forEach(::filterRepostReads)
-        hideUfi()
-        hideComponent()
-        enableStatus("repostButton")
-    }
-}
 
 private fun refuse(detail: String): Nothing = throw PatchException("$PATCH: $detail")
 

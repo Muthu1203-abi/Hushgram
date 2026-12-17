@@ -83,29 +83,6 @@ internal val READ_KINDS = SUGGESTED_KINDS + STORY_KINDS + THREADS_KINDS
 
 private const val STRING = "Ljava/lang/String;"
 
-/**
- * Leaves the cards of accounts to follow out of Reels. In the default selection with its switch
- * off: suggestions are one of Instagram's features, so leaving them out is the user's pick. Asked
- * for in #15 and #20.
- */
-@Suppress("unused")
-val hideReelsSuggestionsPatch = bytecodePatch(
-    name = "Hide suggested accounts in Reels",
-    description = "Leaves out the cards of accounts to follow that Instagram puts between reels, and on switches of " +
-        "their own its Catch up with friends pages of stories and its Threads cards. Every reel still plays. " +
-        "Starts off. Turn them on in HushGram settings > Reels.",
-) {
-    category("Profiles")
-    dependsOn(settingsPatch, instagramExtensionPatch)
-    compatibleWith(*AppCompatibilities.instagram())
-
-    execute {
-        requireStatusMethod("reelsSuggestions")
-        val sites = findReelsSuggestions()
-        hideReelsSuggestions(sites)
-        enableStatus("reelsSuggestions")
-    }
-}
 
 private fun refuse(detail: String): Nothing = throw PatchException("$PATCH: $detail")
 

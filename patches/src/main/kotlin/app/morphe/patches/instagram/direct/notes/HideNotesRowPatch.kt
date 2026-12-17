@@ -73,37 +73,6 @@ internal const val NOTES_MAP_KEY = 0x12e38b54
 /** What the row built from views loads for the Map bubble, right after finding it has one to add. */
 internal const val NOTES_MAP_ROW = "FriendMapEntryPoint"
 
-/**
- * Leaves the row of notes, and the Map bubble in it, out of your messages, or only the bubble.
- * Included in the default selection with both switches initially off, so leaving either out remains
- * the user's pick.
- *
- * Only the list of sections your messages may show, and the row's question of whether to add the
- * bubble, change. Notes are still fetched, and a note on a profile picture or in a chat still shows.
- */
-@Suppress("unused")
-val hideNotesRowPatch = bytecodePatch(
-    name = "Hide the notes row",
-    description = "Takes the row of notes, and the Map bubble in it, off the top of your messages. Your chats " +
-        "stay. A second switch takes only the Map bubble, and a third skips Instagram's introduction to the map. " +
-        "All three start off. Turn them on in HushGram settings > Messages.",
-    default = true,
-) {
-    category("Messages")
-    dependsOn(settingsPatch, instagramExtensionPatch)
-    compatibleWith(*AppCompatibilities.instagram())
-
-    execute {
-        requireStatusMethod("notesRow")
-        val sections = findNotesSections()
-        val map = findNotesMapSites()
-        val intro = findMapIntroCount()
-        hideNotesRow(sections)
-        map.forEach { hideNotesMap(it) }
-        skipMapIntro(intro)
-        enableStatus("notesRow")
-    }
-}
 
 /** The inbox generator's diff update, found by its trace name. */
 internal object InboxDiffFingerprint : Fingerprint(

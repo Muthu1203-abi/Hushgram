@@ -4,6 +4,10 @@ Every HushGram release, newest first.
 
 ## Unreleased
 
+### Removed
+
+* 46 patches this build does not use, such as Data saver, Call blocker and Hide the Reels tab. Their switches are gone from HushGram settings too.
+
 ### Features
 
 * `Where story buttons sit` under Stories can move Mark as seen and Download into a story's three-dot menu, with Mark as seen first. `Where the mention pill goes` can put the mention count there too. Asked for in #1012.

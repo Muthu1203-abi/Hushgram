@@ -83,34 +83,6 @@ private const val OBJECT = "Ljava/lang/Object;"
 private const val OBJECTS = "[Ljava/lang/Object;"
 private const val VIEW = "Landroid/view/View;"
 
-/**
- * A Follow or Follow back button on a profile or in a Followers or Following list waits for a
- * question while the switch is on. Included in the default selection with its switch off, so asking
- * is the user's pick.
- */
-@Suppress("unused")
-val askBeforeFollowPatch = bytecodePatch(
-    name = "Ask before a follow",
-    description = "Asks you to confirm before a Follow or Follow back button follows someone or sends them a " +
-        "request, so a stray tap on a profile or in a Followers or Following list doesn't do it for you. " +
-        "A second switch skips Instagram's \"Review this account before following\" sheet, so one tap follows. " +
-        "Both start off. Turn them on in HushGram settings > Profiles.",
-    default = true,
-) {
-    category("Profiles")
-    dependsOn(settingsPatch, instagramExtensionPatch)
-    compatibleWith(*AppCompatibilities.instagram())
-
-    execute {
-        requireStatusMethod("askBeforeFollow")
-        val button = findFollowButton()
-        val tap = findFollowTap(button)
-        askBeforeFollow(button)
-        askBeforeFollowTap(tap)
-        skipFollowReview(findReviewSheet())
-        enableStatus("askBeforeFollow")
-    }
-}
 
 private fun refuse(why: String): Nothing = throw PatchException("$FOLLOW_PATCH: $why")
 
