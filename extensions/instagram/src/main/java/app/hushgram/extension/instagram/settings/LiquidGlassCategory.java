@@ -236,10 +236,5 @@ final class LiquidGlassCategory {
         glass.addPreference(toggle(context, Settings.GLASS_STORY_REPLY_BOX, L10n.t("Glass reply box on stories"),
                 L10n.t("Gives the Send message box on other people's stories frosted glass, so it's easy to read "
                         + "over any story. Needs Android 12 or newer for the blur.")));
-        glass.addPreference(toggle(context, Settings.GLASS_CHAT_AVATAR_RING, L10n.t("Glass ring on the chat's avatar"),
-                L10n.t("Puts a ring of glass round the profile picture in a chat's top bar.")));
-        glass.addPreference(toggle(context, Settings.GLASS_CHAT_AUTO_WHITE_TEXT, L10n.t("White text over dark chat themes"),
-                L10n.t("The name, status and icons in a chat's top bar turn white over a dark, colourful or photo theme, "
-                        + "so they read on the glass. Over a light chat they keep Instagram's colour.")));
     }
 }
