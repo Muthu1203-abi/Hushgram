@@ -1602,19 +1602,6 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting GLASS_CHAT_BUTTONS =
             new BooleanSetting("hushgram_glass_chat_buttons", TRUE, parent(GLASS_CHAT));
     /**
-     * Under {@link #GLASS_CHAT_TOP_BAR}: a glass ring round the avatar in a chat's top bar
-     * ({@link app.hushgram.extension.instagram.direct.ChatHeaderLook}, Muthu build). On to start.
-     */
-    public static final BooleanSetting GLASS_CHAT_AVATAR_RING =
-            new BooleanSetting("hushgram_glass_chat_avatar_ring", TRUE, parent(GLASS_CHAT_TOP_BAR));
-    /**
-     * Under {@link #GLASS_CHAT_TOP_BAR}: the name, status and icons in a chat's top bar turn white over a dark, colourful
-     * or photo chat theme, and keep Instagram's colour over a light one
-     * ({@link app.hushgram.extension.instagram.direct.ChatHeaderLook}, Muthu build). On to start.
-     */
-    public static final BooleanSetting GLASS_CHAT_AUTO_WHITE_TEXT =
-            new BooleanSetting("hushgram_glass_chat_auto_white_text", TRUE, parent(GLASS_CHAT_TOP_BAR));
-    /**
      * Under {@link #GLASS_CHAT_TOP_BAR}: a soft shadow behind the chat's name and the line under it, so they stay
      * easy to read over the messages passing under the glass (#966). Off to start.
      */
@@ -5207,9 +5194,9 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushgram_clear_mode_seek_bar", FALSE);
 
     /**
-     * Two fingers on a reel turn Instagram's clear mode on, and two fingers again turn it off, through
-     * the server flag behind Instagram's own pinch (#744,
-     * {@link app.hushgram.extension.instagram.reels.ReelPinchClearMode#pinch}). Read at each pinch, so
+     * Two fingers on a reel turn Instagram's clear mode on, and two fingers again turn it off, as the
+     * Reels viewer's pinch listener hears them lift (#744,
+     * {@link app.hushgram.extension.instagram.reels.ReelPinchClearMode#scaled}). Read at each pinch, so
      * a change needs no restart. Off to start.
      */
     public static final BooleanSetting PINCH_CLEAR_MODE =

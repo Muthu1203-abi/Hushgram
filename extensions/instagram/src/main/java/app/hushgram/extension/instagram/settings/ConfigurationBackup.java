@@ -280,10 +280,12 @@ public final class ConfigurationBackup {
             settings.put(Settings.BURN_IN_STORIES.key, Settings.BURN_IN_STORIES);
             if (PatchFamily.LIKE_ANIMATION.inBuild()) settings.put(Settings.BURN_IN_DIM_HEART.key, Settings.BURN_IN_DIM_HEART);
             settings.put(Settings.START_REEL_CLEAR_MODE.key, Settings.START_REEL_CLEAR_MODE);
+            settings.put(Settings.CLEAR_MODE_SHARE_TOUCH_SLOP_DP.key, Settings.CLEAR_MODE_SHARE_TOUCH_SLOP_DP);
         }
         if (GhostMode.offered(GhostMode.switches(PatchFamily.inThisBuild()))) {
             settings.put(Settings.GHOST_MODE_PICKS.key, Settings.GHOST_MODE_PICKS);
             settings.put(Settings.GHOST_TAB_TARGET.key, Settings.GHOST_TAB_TARGET);
+            settings.put(Settings.GHOST_INDICATOR_COLOR.key, Settings.GHOST_INDICATOR_COLOR);
         }
         if (PatchFamily.PROFILE_PICTURE.inBuild()) {
             settings.put(Settings.SAVED_PROFILES_TAB_TARGET.key, Settings.SAVED_PROFILES_TAB_TARGET);
@@ -334,6 +336,7 @@ public final class ConfigurationBackup {
         if (PatchFamily.REEL_DOUBLE_TAP_SKIP.inBuild()) {
             settings.put(Settings.DOUBLE_TAP_SKIP_REELS_SECONDS.key, Settings.DOUBLE_TAP_SKIP_REELS_SECONDS);
         }
+        if (PatchFamily.REEL_TOP_SHARE.inBuild()) settings.put(Settings.REEL_TOP_SHARE_ZONE.key, Settings.REEL_TOP_SHARE_ZONE);
         if (PatchFamily.REEL_SEEK_BAR.inBuild()) {
             settings.put(Settings.REEL_SEEK_GESTURE_GAP.key, Settings.REEL_SEEK_GESTURE_GAP);
         }

@@ -236,6 +236,7 @@ public class GhostTabLongPressTest {
         assertEquals(NavigationTarget.PROFILE, Settings.GHOST_TAB_TARGET.savedValue());
         assertTrue(row.getSummary().toString(), row.getSummary().toString().startsWith("Long press Profile to turn Ghost mode"));
         assertTrue(ConfigurationBackup.eligible().containsKey(Settings.GHOST_TAB_TARGET.key));
+        assertTrue("the button's color is backed up too", ConfigurationBackup.eligible().containsKey(Settings.GHOST_INDICATOR_COLOR.key));
     }
 
     @Test public void withOneGhostPatchThereIsNoRowAndNothingToBackUp() throws Exception {
