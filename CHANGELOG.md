@@ -72,6 +72,7 @@ Every HushGram release, newest first.
 
 ### Bug Fixes
 
+* The red dot on Messages for a hidden chat came only when the chat passed another one. It now also comes when the chat is already at the top, and while you're on Home or Reels.
 * With `Ask before a refresh` on, tapping the Reels tab again no longer refreshes Reels behind the question. Cancel leaves the reel where it was. Reported in #1037.
 * Photos and carousels with a song no longer show black in Reels with `Hide the cover before a reel plays` on. Reported in #1028.
 * A reel's sound no longer carries on under a photo in the reels window with `Photos and carousels in the reels window` on. Reported in #1006.
