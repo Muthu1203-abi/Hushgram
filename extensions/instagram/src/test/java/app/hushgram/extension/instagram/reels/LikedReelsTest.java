@@ -256,20 +256,42 @@ public class LikedReelsTest {
         assertEquals(Arrays.asList("2", null, "1", "2"), asked);
     }
 
-    /** With Likes sorted oldest first the grid's reels run the other way from the request's, so they're all. */
+    /**
+     * With Likes sorted oldest first the grid's reels run the other way from the request's, newest first,
+     * so after them come the likes newer than them, oldest first, as the screen goes on.
+     */
     @Test
-    public void likesSortedOldestFirstKeepTheGridsReelsAlone() throws Exception {
+    public void likesSortedOldestFirstGoOnWithTheNewerOnesOldestFirst() throws Exception {
         LikedPages.forget();
         List<String> opened = Arrays.asList(R3, R2);
-        LikedPages.start(opened, after -> new LikedPages.Page(Arrays.asList(R1, R2, R3, R4), null));
+        LikedPages.start(opened, after -> {
+            asked.add(after);
+            return after == null ? new LikedPages.Page(Arrays.asList(R5, R4), "1")
+                    : new LikedPages.Page(Arrays.asList(R1, R2, R3), null);
+        });
+        assertEquals(Arrays.asList(R1, R4, R5), handed(opened));
+        assertEquals("no page past the grid's", Arrays.asList(null, "1"), asked);
+
+        asked.clear();
+        List<String> again = Arrays.asList(R2, R1);
+        LikedPages.start(again, after -> {
+            asked.add(after);
+            return null;
+        });
+        assertEquals("from the likes read before", Arrays.asList(R4, R5), handed(again));
+        assertEquals(Collections.emptyList(), asked);
+    }
+
+    /** Every reel handed to the viewer that opened with [opened], until its end. */
+    private static List<String> handed(List<String> opened) throws Exception {
         List<String> ids = new ArrayList<>();
         for (int i = 0; i < 50; i++) {
             Utils.awaitBackgroundTasksForTests();
             List<String> next = LikedPages.next(opened);
-            if (next == null) break;
+            if (next == null) return ids;
             ids.addAll(next);
         }
-        assertEquals(Collections.emptyList(), ids);
+        throw new AssertionError("no end after " + ids);
     }
 
     /** With no grid to read, the viewer opens on the tapped reel alone. */
