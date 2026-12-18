@@ -154,6 +154,79 @@ public class LikedReelsTest {
         assertEquals(Arrays.asList(R2, R3), swiped(R1));
     }
 
+    /** A second reel opened from Likes starts from the likes read for the first, asking for none before it. */
+    @Test
+    public void theLikesReadBeforeAreKeptForTheNextReel() throws Exception {
+        likes(new String[] {R4, R1}, new String[] {R3, R2}, new String[] {R5});
+        open(R1);
+        assertEquals(Arrays.asList(R3, R2, R5), swiped(R1));
+        asked.clear();
+        open(R3);
+        assertEquals(Arrays.asList(R2, R5), swiped(R3));
+        assertEquals("nothing asked again", Collections.emptyList(), asked);
+    }
+
+    /** The next reel far down goes on from the page after the last one read, not from your newest like. */
+    @Test
+    public void aReelFurtherDownGoesOnFromTheLastPageRead() throws Exception {
+        likes(new String[] {R1}, reels(0, 20), reels(20, 20), reels(40, 20));
+        open(R1);
+        Utils.awaitBackgroundTasksForTests();
+        assertEquals(Arrays.asList(null, "1"), asked);
+        asked.clear();
+        String tapped = reels(0, 20)[5];
+        open(tapped);
+        assertEquals(Arrays.asList(reels(6, 54)), swiped(tapped));
+        assertEquals("from the page after the last one read", Arrays.asList("2", "3"), asked);
+    }
+
+    /** A reel not among the likes read, such as one liked since, is searched for from your newest like. */
+    @Test
+    public void aReelNotReadBeforeIsSearchedForFromTheNewest() throws Exception {
+        String[][][] feed = {{{R1, R2}, {R3}}};
+        LikedReels.likesWith((builder, after) -> {
+            asked.add(after);
+            String[][] pages = feed[0];
+            int at = after == null ? 0 : Integer.parseInt(after);
+            return new LikedPages.Page(Arrays.asList(pages[at]), at + 1 < pages.length ? String.valueOf(at + 1) : null);
+        });
+        open(R2);
+        assertEquals(Arrays.asList(R3), swiped(R2));
+        feed[0] = new String[][] {{R5, R1}, {R2, R3}};
+        asked.clear();
+        open(R5);
+        assertEquals(Arrays.asList(R1, R2, R3), swiped(R5));
+        assertEquals(Arrays.asList(null, "1"), asked);
+    }
+
+    /** A viewer opened with the grid's reels goes on with the likes after the last of them, each once. */
+    @Test
+    public void theGridsReelsGoOnWithTheLikesAfterThem() throws Exception {
+        LikedPages.forget();
+        List<String> opened = Arrays.asList(R1, R2);
+        LikedPages.start(opened, after -> {
+            asked.add(after);
+            return after == null ? new LikedPages.Page(Arrays.asList(R4, R1, R2), "1")
+                    : new LikedPages.Page(Arrays.asList(R3, R5), null);
+        });
+        List<String> ids = new ArrayList<>();
+        for (int i = 0; i < 50; i++) {
+            Utils.awaitBackgroundTasksForTests();
+            List<String> next = LikedPages.next(opened);
+            if (next == null) break;
+            ids.addAll(next);
+        }
+        assertEquals(Arrays.asList(R3, R5), ids);
+        assertNull("another viewer's", LikedPages.next(Collections.singletonList(R1)));
+    }
+
+    /** With no grid to read, the viewer opens on the tapped reel alone. */
+    @Test
+    public void noGridOpensOnTheTappedReelAlone() {
+        assertEquals(Collections.singletonList(R1), LikedReels.gridReels(R1, null, null));
+        assertEquals(0, counted(LikedReels.FROM_GRID));
+    }
+
     /** The tap may name the reel by its number alone, where Instagram's answer has its owner after it. */
     @Test
     public void theTappedReelIsFoundByItsNumber() throws Exception {

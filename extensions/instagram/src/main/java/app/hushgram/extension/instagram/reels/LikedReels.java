@@ -50,6 +50,9 @@ public final class LikedReels {
     /** Counted for each reel opened with the liked reels after it. */
     static final String OPENED = "opened liked reels in order";
 
+    /** Counted for each viewer opened with the grid's reels after the tapped one. */
+    static final String FROM_GRID = "opened with the grid's reels";
+
     /** Counted for each reel left in Instagram's own viewer. */
     static final String FELL_BACK = "fell back";
 
@@ -95,19 +98,46 @@ public final class LikedReels {
             }
             String tapped = tappedIds.apply(builder);
             if (tapped == null || tapped.isEmpty()) return fellBack(builder, () -> "the tapped reel has no id");
-            List<String> first = Collections.singletonList(tapped);
+            List<String> first = gridReels(tapped, activity, context);
             Object liked = viewers.apply(builder, first);
             if (liked == null) return fellBack(builder, () -> "the list viewer couldn't be made");
             asked = first;
             BiFunction<Object, String, LikedPages.Page> ask = likes;
-            LikedPages.start(tapped, after -> ask.apply(builder, after));
+            LikedPages.start(first, after -> ask.apply(builder, after));
             HookStatus.counted(FamilyNames.LIKED_REELS_SWIPE, OPENED);
-            Logger.printDebug(() -> "Liked reels: opened on the tapped reel, asking Instagram for the likes after it");
+            Logger.printDebug(() -> "Liked reels: opened on the tapped reel with " + (first.size() - 1)
+                    + " from the grid after it, asking Instagram for the likes after those");
             return liked;
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.LIKED_REELS_SWIPE, "liked reels viewer", failure);
             HookStatus.counted(FamilyNames.LIKED_REELS_SWIPE, FELL_BACK);
             return builder;
+        }
+    }
+
+    /**
+     * The tapped reel and the grid's reels after it, read by {@link LikedGrid} from the [activity]'s lists
+     * and the Bloks [context], so the swipes go on at once however far down Likes the tap was. The tapped
+     * reel alone when the grid can't be read in order, and {@link LikedPages} finds the rest.
+     */
+    static List<String> gridReels(String tapped, Object activity, Object context) {
+        try {
+            List<Object> roots = LikedGrid.roots(activity, context);
+            if (roots.isEmpty()) return Collections.singletonList(tapped);
+            LikedGrid grid = new LikedGrid(tapped, LikedGrid.NODES, LikedGrid.MILLIS);
+            LikedGrid.Found found = grid.find(roots);
+            if (found == null || found.ids.isEmpty() || !tapped.equals(found.ids.get(0))) {
+                Logger.printDebug(() -> "Liked reels: the grid's reels couldn't be read in order (" + grid.missed(roots)
+                        + "), the likes request finds them");
+                return Collections.singletonList(tapped);
+            }
+            HookStatus.counted(FamilyNames.LIKED_REELS_SWIPE, FROM_GRID);
+            Logger.printDebug(() -> "Liked reels: the grid has " + found.total + " reels, the tapped one at "
+                    + (found.start + 1) + ", opening with " + found.ids.size() + " (" + found.where + ")");
+            return found.ids;
+        } catch (Throwable failure) {
+            HookStatus.threw(FamilyNames.LIKED_REELS_SWIPE, "liked reels grid", failure);
+            return Collections.singletonList(tapped);
         }
     }
 
@@ -275,6 +305,7 @@ public final class LikedReels {
     /** Asks for your likes with [likes] in place of the bridges, for tests. */
     static void likesWith(BiFunction<Object, String, LikedPages.Page> likes) {
         LikedReels.likes = likes;
+        LikedPages.forget();
     }
 
     /** Puts the bridges back after {@link #readWith}, {@link #screensWith} and {@link #likesWith}. */
