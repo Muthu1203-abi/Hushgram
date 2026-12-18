@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass share sheet — mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0d0f14; color: #e8eaf0;
+    display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 12px 40px; }
+  h1 { font-size: 18px; font-weight: 600; }
+  .phone { position: relative; width: 380px; height: 800px; border-radius: 40px; overflow: hidden;
+    border: 8px solid #1c1f27; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+
+  /* the reel playing behind, still clearly visible */
+  .reel { position: absolute; inset: 0;
+    background:
+      radial-gradient(130px 170px at 52% 30%, #f0b98d 0 30%, transparent 31%),
+      radial-gradient(160px 220px at 50% 52%, #2b62c9 0 45%, transparent 46%),
+      radial-gradient(260px 200px at 18% 20%, #ff8a3d 0%, transparent 70%),
+      radial-gradient(240px 260px at 85% 35%, #9b3df2 0%, transparent 72%),
+      radial-gradient(300px 260px at 30% 85%, #12a36b 0%, transparent 72%),
+      radial-gradient(280px 280px at 85% 90%, #e0337a 0%, transparent 72%),
+      linear-gradient(#20263a, #0e1118); }
+  .reel-text { position: absolute; left: 0; right: 0; top: 215px; text-align: center; font-size: 34px; font-weight: 800;
+    color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .status { position: absolute; left: 24px; right: 24px; top: 12px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #fff; z-index: 3; }
+  /* Instagram's dimmer, made much lighter so the reel shows */
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.18); }
+
+  /* the glass sheet */
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; border-radius: 34px 34px 30px 30px; overflow: hidden;
+    backdrop-filter: blur(26px) saturate(165%); -webkit-backdrop-filter: blur(26px) saturate(165%);
+    background: linear-gradient(180deg, rgba(120,128,150,.42) 0%, rgba(40,44,58,.55) 45%, rgba(24,27,38,.62) 100%);
+    border: 1.5px solid rgba(255,255,255,.55);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.18), 0 -10px 40px rgba(255,255,255,.12); }
+  .sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
+  .handle { width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.85); margin: 14px auto 14px; position: relative; }
+
+  .pill { position: relative; margin: 0 16px; height: 48px; border-radius: 24px; display: flex; align-items: center; gap: 12px; padding: 0 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.08));
+    border: 1px solid rgba(255,255,255,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.55); color: #fff; font-size: 16px; }
+  .pill svg { width: 20px; height: 20px; }
+  .pill.msg { color: rgba(255,255,255,.75); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 18px; padding: 20px 10px 0; position: relative; }
+  .person { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #fff; }
+  .av { width: 80px; height: 80px; border-radius: 50%; position: relative;
+    box-shadow: 0 0 0 2.5px rgba(255,255,255,.75), 0 0 0 5px rgba(255,255,255,.14), 0 6px 16px rgba(0,0,0,.35); }
+  .av.blank { background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.55) 0 18%, transparent 19%),
+                          radial-gradient(circle at 50% 100%, rgba(255,255,255,.55) 0 42%, transparent 43%), rgba(180,186,200,.35); }
+  .a1 { background: radial-gradient(circle at 50% 35%, #e7b48a 0 18%, transparent 19%), radial-gradient(circle at 50% 100%, #cfd6e0 0 45%, transparent 46%), linear-gradient(135deg, #5d7fa8, #1f2d45); }
+  .a2 { background: radial-gradient(circle at 50% 50%, #fff 0 38%, transparent 39%), conic-gradient(#ff3d77, #ffb13d, #ff3d77); }
+  .a3 { background: radial-gradient(circle at 50% 35%, #e7b48a 0 18%, transparent 19%), radial-gradient(circle at 50% 100%, #2a3a1f 0 45%, transparent 46%), linear-gradient(135deg, #3fa0d8, #1a2b55); }
+  .a4 { background: radial-gradient(circle at 45% 35%, #b07a55 0 16%, transparent 17%), radial-gradient(circle at 50% 100%, #2563eb 0 45%, transparent 46%), linear-gradient(135deg, #f97316, #111); }
+  .a5 { background: radial-gradient(circle at 50% 45%, #9aa0a6 0 30%, transparent 31%), linear-gradient(135deg, #b91c1c, #111); }
+  .a6 { background: radial-gradient(circle at 50% 40%, #f5d0b5 0 26%, transparent 27%), radial-gradient(circle at 50% 30%, #1f2937 0 34%, transparent 35%), linear-gradient(135deg, #fb923c, #fde68a); }
+  .check { position: absolute; right: -2px; bottom: 2px; width: 26px; height: 26px; border-radius: 50%; background: #7c3aed;
+    border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
+  .check svg { width: 14px; height: 14px; }
+  .badge { position: absolute; right: -4px; bottom: -2px; background: #dcfce7; color: #15803d; font-size: 10px; font-weight: 700;
+    border-radius: 10px; padding: 2px 7px; border: 2px solid rgba(20,24,34,.9); }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 0 16px;
+    background: linear-gradient(180deg, rgba(24,27,38,0), rgba(24,27,38,.55) 30%); }
+  .send { margin: 12px 16px 0; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700; color: #fff; letter-spacing: .3px;
+    background: linear-gradient(180deg, #9b6bff 0%, #6d28d9 55%, #5b21b6 100%);
+    border: 1.5px solid rgba(255,255,255,.65);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 8px rgba(0,0,0,.25), 0 6px 22px rgba(124,58,237,.55); }
+
+  .notes { max-width: 380px; font-size: 13px; color: #9aa3b5; line-height: 1.6; }
+  .notes li { margin-left: 18px; }
+</style>
+</head>
+<body>
+<h1>Glass share sheet — reel visible behind</h1>
+<div class="phone">
+  <div class="reel"></div>
+  <div class="reel-text">Man 💕🤌</div>
+  <div class="status"><span>4:23</span><span>LTE ▂▄▆ ▮</span></div>
+  <div class="dim"></div>
+
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</div>
+    <div class="grid">
+      <div class="person"><div class="av blank"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div></div>அபி 🦋</div>
+      <div class="person"><div class="av a1"></div>BALA ♡</div>
+      <div class="person"><div class="av a2"><span class="badge">139m</span></div>krishnasupport…</div>
+      <div class="person"><div class="av blank"><span class="badge">1050m</span></div>Tobi</div>
+      <div class="person"><div class="av a3"><span class="badge">17m</span></div>Nandhuuu ~🩶</div>
+      <div class="person"><div class="av a4"><span class="badge">83m</span></div>×× SAARAN</div>
+      <div class="person"><div class="av blank"><span class="badge">216m</span></div></div>
+      <div class="person"><div class="av a5"><span class="badge">28m</span></div></div>
+      <div class="person"><div class="av a6"></div></div>
+    </div>
+    <div class="bottom">
+      <div class="pill msg">Write a message...</div>
+      <div class="send">Send</div>
+    </div>
+  </div>
+</div>
+<ul class="notes">
+  <li>The reel keeps playing behind, only lightly dimmed, so you still see it.</li>
+  <li>The sheet is frosted glass: the reel shows through it, blurred, with a bright rim and a sheen at the top.</li>
+  <li>Search and the message box are glass pills; each person's picture wears a glass ring.</li>
+  <li>Send is a glossy purple glass button.</li>
+  <li>Mockup only: drawn in a browser, not taken from the app.</li>
+</ul>
+</body>
+</html>
