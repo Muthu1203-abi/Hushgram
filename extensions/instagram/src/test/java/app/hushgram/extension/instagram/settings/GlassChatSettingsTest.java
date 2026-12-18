@@ -161,7 +161,11 @@ public class GlassChatSettingsTest {
         family.add(Settings.GLASS_SOFT_FADE);
         family.add(Settings.GLASS_CHAT_NAME_SHADOW);
         family.add(Settings.GLASS_CHAT_BOX_RIM);
-        assertEquals(family, new java.util.ArrayList<Object>(PatchFamily.GLASS_CHAT.switches));
+        java.util.List<Object> inFamily = new java.util.ArrayList<Object>(PatchFamily.GLASS_CHAT.switches);
+        // The Muthu build's avatar ring and white text sit in the family too (ChatHeaderLook).
+        inFamily.remove(Settings.GLASS_CHAT_AVATAR_RING);
+        inFamily.remove(Settings.GLASS_CHAT_AUTO_WHITE_TEXT);
+        assertEquals(family, inFamily);
     }
     /**
      * #966: Shadow behind a chat's name comes right after the held message blur, starts off, waits on the top bar's

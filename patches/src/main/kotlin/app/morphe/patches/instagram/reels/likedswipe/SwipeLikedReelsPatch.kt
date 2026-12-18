@@ -10,7 +10,6 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.instagram.direct.reels.VIEWER_CONFIG
 import app.morphe.patches.instagram.direct.reels.VIEWER_SOURCE
 import app.morphe.patches.instagram.download.reel.rewriteStub
-import app.morphe.patches.instagram.download.mediaIdCall
 import app.morphe.patches.instagram.feed.back.enumConstantName
 import app.morphe.patches.instagram.misc.comment.arguments
 import app.morphe.patches.instagram.misc.comment.call
@@ -25,16 +24,9 @@ import app.morphe.patches.instagram.misc.extension.instagramExtensionPatch
 import app.morphe.patches.instagram.misc.extension.jumpTargets
 import app.morphe.patches.instagram.misc.extension.loadsString
 import app.morphe.patches.instagram.misc.extension.localRegisterCount
-import app.morphe.patches.instagram.misc.extension.modelMedia
-import app.morphe.patches.instagram.misc.extension.parameterRegisterNumber
 import app.morphe.patches.instagram.misc.extension.requireStatusMethod
 import app.morphe.patches.instagram.misc.extension.requireThisIntact
 import app.morphe.patches.instagram.misc.settings.settingsPatch
-import app.morphe.patches.instagram.reels.partnership.ReelsPageSites
-import app.morphe.patches.instagram.reels.partnership.fillReelsItemMedia
-import app.morphe.patches.instagram.reels.partnership.fillStub
-import app.morphe.patches.instagram.reels.partnership.filterReelsPage
-import app.morphe.patches.instagram.reels.partnership.findReelsPage
 import app.morphe.patches.instagram.reels.savedswipe.ConfigReads
 import app.morphe.patches.instagram.reels.savedswipe.MEDIA_ID_LABEL
 import app.morphe.patches.instagram.reels.savedswipe.origin
@@ -49,7 +41,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val PATCH = "Swipe through liked reels"
@@ -106,12 +97,10 @@ private val FIELD_WRITES = setOf(
 /**
  * Swipe through liked reels (#1143). A tap on a reel in Your activity > Likes opens the Reels viewer
  * with only that reel's id, so every swipe after it is a reel Instagram picks. With the switch on, the
- * viewer is built instead as the one Instagram pages a fixed list of reels with (TAGGED_MEDIA_VIEWER, a
- * tagged ad's reels), on the tapped reel alone. Near its end its pager asks for a next page, which
- * Instagram leaves empty: the extension hands it the reels you liked before that one, see
- * [findLikedPager], from Instagram's own request for the posts you liked, see [findLikedPosts]. The
- * swipes stop where your likes do. Instagram answers a list of reels in an order of its own, so each
- * page is put back in the one asked for, see [orderLikedPages]. Photos, videos and carousels open as before.
+ * extension reads the reels the grid has loaded, in order, and the viewer is built instead as the one
+ * Instagram pages a fixed list of reels with (TAGGED_MEDIA_VIEWER, a tagged ad's reels), on the tapped
+ * reel, with the reels from it on, so the swipes go through them and stop at the last. Photos, videos
+ * and carousels open as before.
  *
  * Instagram opens a liked reel one of two ways, and the patch hooks both. The Likes grid's Bloks open
  * builds a liked viewer (FEED_LIKED) right away. Your activity's own open, which the Likes grid on 458
@@ -120,14 +109,15 @@ private val FIELD_WRITES = setOf(
  * before opening it over the activity, so the patch hands the extension the builder there, with the
  * activity and the Bloks context, and builds what it answers. The builder's source is final, so the list
  * viewer is a new builder, made with the list source, the old one's session and reel, and the reels.
- * A reel opened from another Your activity screen keeps Instagram's own builder. In the default selection with its switch off: it changes where a swipe
+ * A reel opened from another Your activity screen, and anything the extension can't read in order,
+ * keeps Instagram's own builder. In the default selection with its switch off: it changes where a swipe
  * in Reels goes, so it's the user's pick.
  */
 @Suppress("unused")
 val swipeLikedReelsPatch = bytecodePatch(
     name = "Swipe through liked reels",
-    description = "A reel you open from Likes in Your activity swipes through the reels you liked, newest first as Likes " +
-        "shows them, instead of ones Instagram picks, and stops at the last one. Photos and carousels " +
+    description = "A reel you open from Likes in Your activity swipes through the reels you liked, in the order Likes " +
+        "shows them, instead of ones Instagram picks, and stops at the last one it has loaded. Photos and carousels " +
         "open as before. Starts off. Turn it on in HushGram settings > Reels.",
 ) {
     category("Interaction")
@@ -139,33 +129,10 @@ val swipeLikedReelsPatch = bytecodePatch(
         val opens = listOf(findLikedReelsOpen(), findActivityLikesOpen())
         val viewer = opens.first().viewer
         if (opens.any { it.viewer != viewer }) refuse("the two Likes opens build different viewers: ${opens.map { it.viewer }}")
-        val pager = findLikedPager()
-        val liked = findLikedPosts()
-        val product = likedProduct()
-        val page = findReelsPage(PATCH)
-        val mediaId = mediaIdCall(PATCH)
         opens.forEach { hookLikedReelsOpen(it) }
         writeLikedReelsBridges(viewer)
-        hookLikedPager(pager)
-        writeLikedPosts(liked, viewer.session, product)
-        orderLikedPages(page, mediaId)
         enableStatus("likedReelsSwipe")
     }
-}
-
-/** Hands each page of the Reels viewer to [LIKED_REELS_PAGE], which puts a liked one in the order it was asked for in. */
-internal fun BytecodePatchContext.orderLikedPages(page: ReelsPageSites, mediaId: String) {
-    fillReelsItemMedia(LIKED_REELS, page)
-    fillStub(
-        LIKED_REELS, "mediaId", TEXT, 1,
-        """
-            check-cast p0, $modelMedia
-            invoke-virtual { p0 }, $mediaId
-            move-result-object p0
-            return-object p0
-        """,
-    )
-    filterReelsPage(page, LIKED_REELS_PAGE)
 }
 
 private fun refuse(why: String): Nothing = throw PatchException("$PATCH: $why")
@@ -188,8 +155,7 @@ internal data class LikedViewer(
 
 /**
  * Where an [open] hands the extension its [viewer]'s builder: in register [builderRegister], right
- * before instruction [build] builds it (or hands it to a static building it) and the open shows it over
- * the activity in register [activity].
+ * before instruction [build] builds it and the open shows it over the activity in register [activity].
  * The Bloks context the activity was read from is in register [context]: a parameter the open never
  * writes when [contextField] is null, or else a free local the hook first reads [contextField], one of
  * the open's own fields, into, from `this` in register [self].
@@ -218,7 +184,7 @@ private fun Instruction.madeType(): String? =
 internal fun BytecodePatchContext.findLikedReelsOpen(): LikedReelsOpen {
     val opens = classesLoadingString(PHOTO_THUMBNAIL).flatMap { it.methods }.filter { method ->
         method.implementation != null && listOf(REEL_TYPE, PHOTO_THUMBNAIL, VIDEO_THUMBNAIL).all { loadsString(method, it) } &&
-            method.code().any { builderMade(it) != null }
+            method.code().any { instruction -> instruction.madeType()?.let(::isViewerBuilder) == true }
     }
     val open = opens.singleOrNull()
         ?: refuse("${opens.size} methods load \"$REEL_TYPE\", \"$PHOTO_THUMBNAIL\" and \"$VIDEO_THUMBNAIL\" and make a Reels viewer's builder, not one")
@@ -232,7 +198,7 @@ internal fun BytecodePatchContext.findLikedReelsOpen(): LikedReelsOpen {
 internal fun BytecodePatchContext.findActivityLikesOpen(): LikedReelsOpen {
     val opens = classesLoadingString(ACTIVITY_CENTER_EMPTY).flatMap { it.methods }.filter { method ->
         method.implementation != null && loadsString(method, ACTIVITY_CENTER_EMPTY) &&
-            method.code().any { builderMade(it) != null }
+            method.code().any { instruction -> instruction.madeType()?.let(::isViewerBuilder) == true }
     }
     val open = opens.singleOrNull()
         ?: refuse("${opens.size} methods load \"$ACTIVITY_CENTER_EMPTY\" and make a Reels viewer's builder, not one")
@@ -243,9 +209,7 @@ internal fun BytecodePatchContext.findActivityLikesOpen(): LikedReelsOpen {
  * Reads [LikedReelsOpen] off [open] before anything changes. The open makes a Reels viewer's builder
  * once, from a [source] constant and a session, and builds it once, with nothing outside the code in
  * between going to it, then keeps the config and hands it, past constants only, to a static open
- * taking the activity first. Redex may move the make into a static doing only that, and the build and
- * the open into a static taking the activity first and the builder, which then stands in for the
- * build (459's armeabi-v7a and x86). That activity comes from a static read of the Bloks context: a parameter
+ * taking the activity first. That activity comes from a static read of the Bloks context: a parameter
  * the method never writes, or a field of its own read from an intact `this`. Between the two it sets
  * the reel and not the list of reels, and hands the builder to no call. The builder fields the
  * bridges read and write are the ones its build hands the config for the fields the config's toString
@@ -257,43 +221,26 @@ private fun BytecodePatchContext.likedOpen(open: Method, source: String): LikedR
     val where = "${open.definingClass}->${open.name}"
     val code = open.code()
 
-    val makes = code.indices.filter { builderMade(code[it]) != null }
-    val made = makes.singleOrNull() ?: refuse("$where makes ${makes.size} Reels viewer builders, not one")
-    val builder = builderMade(code[made])!!
+    val makes = code.indices.filter { code[it].madeType()?.let(::isViewerBuilder) == true }
+    val make = makes.singleOrNull() ?: refuse("$where makes ${makes.size} Reels viewer builders, not one")
+    val builder = code[make].madeType()!!
+    val builderRegister = (code[make] as OneRegisterInstruction).registerA
     val builderClass = classDefByOrNull(builder)!!
     if (!isPublic(builderClass.accessFlags)) refuse("$builder, the Reels viewer's builder, isn't public")
+
+    val inits = code.indices.filter { at -> code[at].call()?.let { it.definingClass == builder && it.name == "<init>" } == true }
+    val init = inits.singleOrNull() ?: refuse("$where constructs $builder ${inits.size} times, not once")
+    val made = code[init].call()!!
+    if (made.parameterTypes.map(Any::toString) != listOf(VIEWER_SOURCE, SESSION)) refuse("$where doesn't make $builder from a source and a session")
+    val handed = code[init].arguments()
+    if (handed.firstOrNull() != builderRegister || origin(code, init, builderRegister).first != make) {
+        refuse("$where constructs another object than the builder it made")
+    }
     if (!isPublic(builderClass.methods.single { it.name == "<init>" && it.parameterTypes.map(Any::toString) == listOf(VIEWER_SOURCE, SESSION) }.accessFlags)) {
         refuse("$builder's constructor from a source and a session isn't public")
     }
-
-    // Where the builder lands in its register, the call handing over the source and the session, and the source's register.
-    val make: Int
-    val init: Int
-    val builderRegister: Int
-    val sourceRegister: Int
-    if (code[made].opcode == Opcode.NEW_INSTANCE) {
-        make = made
-        builderRegister = (code[make] as OneRegisterInstruction).registerA
-        val inits = code.indices.filter { at -> code[at].call()?.let { it.definingClass == builder && it.name == "<init>" } == true }
-        init = inits.singleOrNull() ?: refuse("$where constructs $builder ${inits.size} times, not once")
-        if (code[init].call()!!.parameterTypes.map(Any::toString) != listOf(VIEWER_SOURCE, SESSION)) refuse("$where doesn't make $builder from a source and a session")
-        val handed = code[init].arguments()
-        if (handed.firstOrNull() != builderRegister || origin(code, init, builderRegister).first != make) {
-            refuse("$where constructs another object than the builder it made")
-        }
-        sourceRegister = handed[1]
-    } else {
-        // 459's armeabi-v7a makes it in a static of its own (LX/0AxC;->A0F on 386513438).
-        init = made
-        val maker = code[init].call()!!
-        if (!makesBuilder(maker, builder)) refuse("$where asks $maker for its $builder, which doesn't just make one from its source and session")
-        make = init + 1
-        builderRegister = code.getOrNull(make)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT }?.let { (it as OneRegisterInstruction).registerA }
-            ?: refuse("$where doesn't keep the $builder $maker makes")
-        sourceRegister = code[init].arguments().first()
-    }
     val sources = classDefByOrNull(VIEWER_SOURCE) ?: refuse("$VIEWER_SOURCE isn't in this build")
-    val sourceRead = origin(code, init, sourceRegister).first.let { code.getOrNull(it) }?.takeIf { it.opcode == Opcode.SGET_OBJECT }?.field()
+    val sourceRead = origin(code, init, handed[1]).first.let { code.getOrNull(it) }?.takeIf { it.opcode == Opcode.SGET_OBJECT }?.field()
     if (sourceRead == null || sourceRead.definingClass != VIEWER_SOURCE || enumConstantName(sources, sourceRead) != source) {
         refuse("$where doesn't open its reels as $source")
     }
@@ -301,48 +248,26 @@ private fun BytecodePatchContext.likedOpen(open: Method, source: String): LikedR
     val builds = code.indices.filter { at ->
         code[at].call()?.let { it.definingClass == builder && it.parameterTypes.isEmpty() && it.returnType == VIEWER_CONFIG } == true
     }
-    // 459's armeabi-v7a and x86 build it and open it in a static taking the activity first and the builder
-    // (LX/0252;->A13 on 386513440).
-    val opens = code.indices.filter { at ->
-        code[at].opcode in STATIC_CALLS && code[at].call()?.let { call ->
-            call.returnType == "V" && call.parameterTypes.firstOrNull()?.toString() == ACTIVITY && call.parameterTypes.any { it.toString() == builder }
-        } == true
-    }
-    if (builds.size + opens.size != 1) {
-        refuse("$where builds its viewer ${builds.size} times and hands it to ${opens.size} statics opening it over an activity, not one of them once")
-    }
-    val build = builds.singleOrNull() ?: opens.single()
-    val outlined = builds.isEmpty()
-    val builtFrom = if (outlined) code[build].call()!!.parameterTypes.indexOfFirst { it.toString() == builder } else 0
-    if (build < init || code[build].arguments().getOrNull(builtFrom) != builderRegister || origin(code, build, builderRegister).first != make ||
-        !outlined && code[build].arguments().size != 1
-    ) {
+    val build = builds.singleOrNull() ?: refuse("$where builds its viewer ${builds.size} times, not once")
+    if (build < init || code[build].arguments() != listOf(builderRegister) || origin(code, build, builderRegister).first != make) {
         refuse("$where doesn't build the builder it made")
     }
     if (open.enteredBetween(make, build)) refuse("$where goes into its builder's setup from somewhere else")
     if (open.buildsInsideTry(code, build)) refuse("$where builds its viewer inside a try block, where the hook's call could reach Instagram's handler")
 
-    val activity: Int
-    if (outlined) {
-        val opener = code[build].call()!!
-        if (!buildsAndOpens(opener, builtFrom)) refuse("$where hands its builder to $opener, which doesn't build it and open the config over the activity it's handed")
-        activity = code[build].arguments().first()
-        if (activity == builderRegister) refuse("$where doesn't open the config over an activity")
-    } else {
-        val config = code.getOrNull(build + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT }?.let { (it as OneRegisterInstruction).registerA }
-            ?: refuse("$where doesn't keep the config it builds")
-        val launchAt = (build + 2 until code.size).firstOrNull { code[it].opcode !in CONSTANTS }
-            ?.takeIf { code[it].opcode in STATIC_CALLS }
-            ?: refuse("$where doesn't open the viewer with a static call right after building it")
-        if (open.jumpTargets().any { it in build + 1..launchAt }) refuse("$where jumps between building its viewer and opening it")
-        val launched = code[launchAt].arguments()
-        if (code[launchAt].call()!!.parameterTypes.firstOrNull()?.toString() != ACTIVITY || config !in launched) {
-            refuse("$where doesn't open the config it built over an activity")
-        }
-        activity = launched.first()
-        if (activity == config || (build + 1 until launchAt).any { code[it].writes(activity) }) {
-            refuse("$where doesn't open the config over the activity it held when building it")
-        }
+    val config = code.getOrNull(build + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT }?.let { (it as OneRegisterInstruction).registerA }
+        ?: refuse("$where doesn't keep the config it builds")
+    val launchAt = (build + 2 until code.size).firstOrNull { code[it].opcode !in CONSTANTS }
+        ?.takeIf { code[it].opcode in STATIC_CALLS }
+        ?: refuse("$where doesn't open the viewer with a static call right after building it")
+    if (open.jumpTargets().any { it in build + 1..launchAt }) refuse("$where jumps between building its viewer and opening it")
+    val launched = code[launchAt].arguments()
+    if (code[launchAt].call()!!.parameterTypes.firstOrNull()?.toString() != ACTIVITY || config !in launched) {
+        refuse("$where doesn't open the config it built over an activity")
+    }
+    val activity = launched.first()
+    if (activity == config || (build + 1 until launchAt).any { code[it].writes(activity) }) {
+        refuse("$where doesn't open the config over the activity it held when building it")
     }
     val (activityAt, _) = origin(code, build, activity)
     val activityRead = code.getOrNull(activityAt - 1)?.takeIf { activityAt >= 1 && code[activityAt].opcode == Opcode.MOVE_RESULT_OBJECT }
@@ -443,64 +368,6 @@ private fun BytecodePatchContext.likedOpen(open: Method, source: String): LikedR
 private fun likesConstant(enum: ClassDef) = if (!AccessFlags.ENUM.isSet(enum.accessFlags)) null else enum.fields.filter {
     isStatic(it.accessFlags) && it.type == enum.type && enumConstantName(enum, it) == LIKES_SCREEN
 }.singleOrNull()
-
-/**
- * The Reels viewer's builder [instruction] makes: a new-instance of one, or a static call taking a source
- * and a session and answering one, as 459's armeabi-v7a makes it (LX/0AxC;->A0F on 386513438).
- */
-private fun BytecodePatchContext.builderMade(instruction: Instruction): String? {
-    instruction.madeType()?.let { return it.takeIf(::isViewerBuilder) }
-    if (instruction.opcode !in STATIC_CALLS) return null
-    val call = instruction.call() ?: return null
-    if (call.parameterTypes.map(Any::toString) != listOf(VIEWER_SOURCE, SESSION)) return null
-    return call.returnType.takeIf(::isViewerBuilder)
-}
-
-/** The static method [call] names, when the app has it. */
-private fun BytecodePatchContext.staticMethod(call: MethodReference): Method? = classDefByOrNull(call.definingClass)?.methods?.singleOrNull {
-    it.name == call.name && it.returnType == call.returnType && it.parameterTypes.map(Any::toString) == call.parameterTypes.map(Any::toString)
-}?.takeIf { isStatic(it.accessFlags) && it.implementation != null }
-
-/**
- * Whether the static [call] makes a [builder] from its source and its session, in that order, and
- * answers it, with nothing else going to it: a new-instance, the constructor and the return.
- */
-private fun BytecodePatchContext.makesBuilder(call: MethodReference, builder: String): Boolean {
-    val method = staticMethod(call) ?: return false
-    val body = method.code()
-    val parameters = method.implementation!!.registerCount - 2
-    if (body.size != 3 || body[0].madeType() != builder) return false
-    val made = (body[0] as OneRegisterInstruction).registerA
-    val init = body[1].call()
-    return body[1].opcode == Opcode.INVOKE_DIRECT && init?.definingClass == builder && init.name == "<init>" &&
-        body[1].arguments() == listOf(made, parameters, parameters + 1) &&
-        body[2].opcode == Opcode.RETURN_OBJECT && (body[2] as OneRegisterInstruction).registerA == made
-}
-
-/**
- * Whether the static [call] builds the builder it takes at [builtFrom] and opens the config over the
- * activity it takes first: it calls the builder's build on that parameter, keeps the config and hands
- * it, past constants only and with no jump in between, to a static open taking that activity first.
- */
-private fun BytecodePatchContext.buildsAndOpens(call: MethodReference, builtFrom: Int): Boolean {
-    val method = staticMethod(call) ?: return false
-    val body = method.code()
-    val builder = call.parameterTypes[builtFrom].toString()
-    val builderParameter = method.parameterRegisterNumber(builtFrom)
-    val activityParameter = method.parameterRegisterNumber(0)
-    if (body.any { it.writes(builderParameter) || it.writes(activityParameter) }) return false
-    val builds = body.indices.filter { at ->
-        body[at].call()?.let { it.definingClass == builder && it.parameterTypes.isEmpty() && it.returnType == VIEWER_CONFIG } == true
-    }
-    val build = builds.singleOrNull() ?: return false
-    if (body[build].arguments() != listOf(builderParameter)) return false
-    val config = body.getOrNull(build + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT }?.let { (it as OneRegisterInstruction).registerA } ?: return false
-    val launchAt = (build + 2 until body.size).firstOrNull { body[it].opcode !in CONSTANTS }?.takeIf { body[it].opcode in STATIC_CALLS } ?: return false
-    if (method.jumpTargets().any { it in build + 1..launchAt }) return false
-    val launched = body[launchAt].arguments()
-    return body[launchAt].call()!!.parameterTypes.firstOrNull()?.toString() == ACTIVITY && launched.firstOrNull() == activityParameter &&
-        config in launched
-}
 
 /** Whether [type] is a Reels viewer's builder: made from a source and a session, it builds a [VIEWER_CONFIG]. */
 private fun BytecodePatchContext.isViewerBuilder(type: String): Boolean {

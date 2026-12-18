@@ -113,9 +113,8 @@ internal fun BytecodePatchContext.findProductTagIndicators(): List<ProductTagInd
  * go. Every way into the answer is a branch on a check's yes: up to 457 the answer follows the
  * `if-eqz` on a static check, a no jumping on to the next indicator; 458's Redex keeps the answer at
  * the method's end, after a return, and each check's `if-nez` jumps to it, a no going on below the
- * branch. A branch there takes the `move-result` of a boolean call before it (right before it up to
- * 458, a few instructions up on 459), and at least one of them a static check's. Nothing else may
- * reach the answer.
+ * branch. A branch there takes the `move-result` of a boolean call right before it, and at least one
+ * of them a static check's. Nothing else may reach the answer.
  */
 private fun productTagSite(method: Method, readAt: Int, enumType: String): ProductTagIndicator {
     val where = "${method.definingClass}->${method.name}"
@@ -127,27 +126,13 @@ private fun productTagSite(method: Method, readAt: Int, enumType: String): Produ
     val addresses = code.runningFold(0) { at, instruction -> at + instruction.codeUnits }
     val answerAddress = addresses[readAt]
     fun target(at: Int) = addresses[at] + (code[at] as OffsetInstruction).codeOffset
-    val targets = jumpTargets(method, code, addresses)
-    // Where the boolean call is whose answer the branch at [branchAt] tests: right before it up to 458,
-    // or further up with other work between that leaves the answer alone and that nothing jumps into
-    // (459's LX/06mS->A0G reads a lazy value between its static check and the branch on 386513489).
-    fun checkAt(branchAt: Int): Int? {
+    fun calledBefore(branchAt: Int): MethodReference? {
+        val answer = code.getOrNull(branchAt - 1)
         val register = (code[branchAt] as OneRegisterInstruction).registerA
-        val answerAt = (branchAt - 1 downTo 0).firstOrNull { at ->
-            val written = code[at]
-            written.opcode.setsRegister() && written is OneRegisterInstruction &&
-                (written.registerA == register || (written.opcode.setsWideRegister() && written.registerA + 1 == register))
-        } ?: return null
-        val answer = code[answerAt]
-        if (answer.opcode != Opcode.MOVE_RESULT || (answer as OneRegisterInstruction).registerA != register) return null
-        // A jump onto the branch itself is refused by name below.
-        if ((answerAt + 1 until branchAt).any { addresses[it] in targets }) return null
-        val called = (code.getOrNull(answerAt - 1) as? ReferenceInstruction)?.reference as? MethodReference
-        return (answerAt - 1).takeIf { called?.returnType == "Z" }
+        if (answer?.opcode != Opcode.MOVE_RESULT || (answer as OneRegisterInstruction).registerA != register) return null
+        return ((code.getOrNull(branchAt - 2) as? ReferenceInstruction)?.reference as? MethodReference)?.takeIf { it.returnType == "Z" }
     }
-    fun calledBefore(branchAt: Int): MethodReference? =
-        checkAt(branchAt)?.let { (code[it] as ReferenceInstruction).reference as MethodReference }
-    fun isStaticCheck(branchAt: Int) = checkAt(branchAt)?.let { code[it].opcode == Opcode.INVOKE_STATIC } == true
+    fun isStaticCheck(branchAt: Int) = code.getOrNull(branchAt - 2)?.opcode == Opcode.INVOKE_STATIC && calledBefore(branchAt) != null
 
     val branches = mutableListOf<Int>()
     val before = code.getOrNull(readAt - 1)
@@ -188,6 +173,7 @@ private fun productTagSite(method: Method, readAt: Int, enumType: String): Produ
 
     // The hook turns the register into an int it passes on, so nothing but the check's answer may reach
     // a branch: another jump, switch or handler landing on it could bring a reference in its place.
+    val targets = jumpTargets(method, code, addresses)
     return ProductTagIndicator(
         method.definingClass, method.name, method.parameterTypes.map(CharSequence::toString), method.returnType,
         branches.sorted().map { branchAt ->

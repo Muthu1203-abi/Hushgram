@@ -39,7 +39,6 @@ final class PrivacyCategory {
             privacy.add(page.ghostPicks);
             page.ghostTab = ghostTabRow(context);
             privacy.add(page.ghostTab);
-            privacy.add(HushgramPreferenceFragment.ghostIndicatorColorRow(context));
             if (build.contains(PatchFamily.GHOST_ACTIONS)) {
                 privacy.add(toggle(context, Settings.BLOCK_GHOST_ACTIONS, L10n.t("Block likes, replies and posts in Ghost mode"),
                         L10n.t("While Ghost mode is on, liking, commenting, replying to a story, posting a story or post "

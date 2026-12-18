@@ -16,7 +16,6 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.instagram.download.mediaTypeBridge
 import app.morphe.patches.instagram.feed.ambient.ROUNDED_LAYOUT
 import app.morphe.patches.instagram.misc.extension.EXTENSION_PACKAGE
-import app.morphe.patches.instagram.misc.extension.classesAccessing
 import app.morphe.patches.instagram.misc.extension.classesLoading
 import app.morphe.patches.instagram.misc.extension.classesLoadingString
 import app.morphe.patches.instagram.misc.extension.freeLocalsAt
@@ -28,7 +27,6 @@ import app.morphe.patches.instagram.misc.extension.requireLocals
 import app.morphe.patches.instagram.misc.extension.requireParameterIntact
 import app.morphe.patches.instagram.misc.extension.requireThisIntact
 import app.morphe.patches.instagram.misc.extension.uniqueMethod
-import app.morphe.patches.instagram.reels.profiletabbar.MODAL_ACTIVITY
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -72,8 +70,8 @@ private const val CLIPS = "CLIPS"
  * The server flag Instagram's reel item layout, which keeps a reel 9:16 on a wider screen, reads first
  * (0A78.A0p on 456's 386214574). Nothing else loads it.
  */
-// 459 moved it from 458's 0x8111aa001a6491.
-internal const val REEL_INSETS_FLAG = 0x81117a001a6438L
+// 458 moved it from 457's 0x8111e5001a649f.
+internal const val REEL_INSETS_FLAG = 0x8111aa001a6491L
 
 /** 9:16 as a float's bits, the shape that layout compares the screen's and the item's with. */
 private const val NINE_SIXTEENTHS = 0x3f100000
@@ -82,8 +80,8 @@ private const val NINE_SIXTEENTHS = 0x3f100000
 internal const val STORY_ASPECT_RATIO = "ReelViewerMediaAspectRatioUtil.maybeAdjustLayoutBasedOnAspectRatio"
 
 /** The server flag Instagram's reel crop decision reads, which nothing else loads. */
-// 459 moved it from 458's 0x84134f000d04be.
-internal const val REEL_CROP_FLAG = 0x841319000d04c3L
+// 458 moved it from 457's 0x84138d000d04de.
+internal const val REEL_CROP_FLAG = 0x84134f000d04beL
 
 /** Where the viewer was opened from, which the decision takes as a parameter. */
 internal const val REEL_VIEWER_SOURCE = "Lcom/instagram/clips/intf/ClipsViewerSource;"
@@ -173,53 +171,6 @@ internal fun BytecodePatchContext.fitReelScreen() {
             return v0
         """,
         ExternalLabel("instagram", decision.getInstruction(0)),
-    )
-}
-
-internal const val TAB_BAR_ROOM_HOOK = "$EXTENSION_PACKAGE/reels/ReelFill;->keptForTheTabBar(I)I"
-
-/**
- * The method that answers how much of the screen's height the Reels viewer leaves free under a reel, 0Akr.A00 on 459's
- * 386513489: the static one taking its own class that asks whether the viewer's activity is a ModalActivity, which has
- * no tab bar.
- */
-internal object ReelBottomRoomFingerprint : Fingerprint(
-    returnType = "I",
-    custom = { method, _ ->
-        AccessFlags.STATIC.isSet(method.accessFlags) &&
-            method.parameterTypes.map { it.toString() } == listOf(method.definingClass) &&
-            method.implementation?.instructions?.any {
-                it.opcode == Opcode.INSTANCE_OF && (it as ReferenceInstruction).reference.toString() == MODAL_ACTIVITY
-            } == true
-    },
-)
-
-/**
- * Lets a reel run behind the tab bar on 459, whose viewer takes the bar's height, read from the theme, off each reel.
- * Right after that read, the method's one call taking a Context and an attribute, [TAB_BAR_ROOM_HOOK] answers the
- * height to keep.
- */
-internal fun BytecodePatchContext.giveReelsTheTabBarsRoom() {
-    val method = uniqueMethod(FULL_SCREEN_BARS_PATCH, "reel bottom room", ReelBottomRoomFingerprint)
-    val code = method.implementation?.instructions?.toList().orEmpty()
-    val read = code.indices.singleOrNull {
-        code[it].opcode == Opcode.INVOKE_STATIC &&
-            (code[it] as ReferenceInstruction).reference.toString().endsWith("(Landroid/content/Context;I)I")
-    } ?: throw PatchException("$FULL_SCREEN_BARS_PATCH: the reel bottom room doesn't read the tab bar's height once")
-    val result = code.getOrNull(read + 1)
-    if (result?.opcode != Opcode.MOVE_RESULT) {
-        throw PatchException("$FULL_SCREEN_BARS_PATCH: the reel bottom room drops the tab bar's height")
-    }
-    val height = (result as OneRegisterInstruction).registerA
-    if (height > 15) {
-        throw PatchException("$FULL_SCREEN_BARS_PATCH: the tab bar's height is in v$height, past what an invoke names")
-    }
-    method.addInstructions(
-        read + 2,
-        """
-            invoke-static { v$height }, $TAB_BAR_ROOM_HOOK
-            move-result v$height
-        """,
     )
 }
 
@@ -700,71 +651,47 @@ internal fun BytecodePatchContext.findStoryBinder(layout: StoryLayout): StoryBin
     return StoryBinder(binder, types.indexOf(STORY_REEL_ITEM), holder)
 }
 
-/**
- * How a story gets its stickers of one kind ([list]), and the kind ([kind]) of the stickers that
- * share a post or reel. [static] when [list] is a static helper taking the kind and then the story,
- * as from 459, rather than the story's own method taking the kind.
- */
-internal data class SharedPostStickers(val kind: FieldReference, val list: MethodReference, val static: Boolean = false)
+/** How a story gets its stickers of one kind ([list]), and the kind ([kind]) of the stickers that share a post or reel. */
+internal data class SharedPostStickers(val kind: FieldReference, val list: MethodReference)
 
 /**
  * The stickers a story shares a post or reel with (#618), read the way Instagram's own shared-reel
  * check reads them. That check, ReelItem.A0w on 454, asks the story for its stickers of one kind
  * ([SharedPostStickers.list], DK9 with 01Mb.A0m on 454) and answers yes only when one of them is a
- * reel. From 459 the check is a static method taking the story (028F.A0C on 386513489), and it asks a
- * static helper for the stickers with the kind and the story (05Um.A0B there). A reshared feed post
- * comes in the same list, so the binder asks about the list itself.
+ * reel. A reshared feed post comes in the same list, so the binder asks about the list itself.
  */
 internal fun BytecodePatchContext.findSharedPostStickers(): SharedPostStickers {
     val check = findSharedReelCheck()
     val code = check.implementation?.instructions?.toList().orEmpty()
     val calls = code.indices.filter { at ->
         val call = (code[at] as? ReferenceInstruction)?.reference as? MethodReference
-        call != null && call.returnType == "Ljava/util/List;" && when (code[at].opcode) {
-            Opcode.INVOKE_VIRTUAL -> call.definingClass == STORY_REEL_ITEM && call.parameterTypes.size == 1
-            Opcode.INVOKE_STATIC -> call.parameterTypes.size == 2 && isA(STORY_REEL_ITEM, call.parameterTypes[1].toString())
-            else -> false
-        }
+        code[at].opcode == Opcode.INVOKE_VIRTUAL && call != null && call.definingClass == STORY_REEL_ITEM &&
+            call.returnType == "Ljava/util/List;" && call.parameterTypes.size == 1
     }
     val at = calls.singleOrNull()
         ?: throw PatchException("$FULL_SCREEN_BARS_PATCH: the shared-reel check reads ${calls.size} sticker lists, not one")
     val list = (code[at] as ReferenceInstruction).reference as MethodReference
     val call = code[at] as FiveRegisterInstruction
-    val static = code[at].opcode == Opcode.INVOKE_STATIC
-    // The story: `this` of the story's own check, the one parameter of the static one, the last register either way.
-    val story = check.implementation!!.registerCount - 1
-    val (storyArgument, kindArgument) = if (static) call.registerD to call.registerC else call.registerC to call.registerD
+    val self = check.implementation!!.registerCount - 1
     val loaded = code.getOrNull(at - 1)
     val kind = (loaded as? ReferenceInstruction)?.reference as? FieldReference
-    if (call.registerCount != 2 || storyArgument != story || loaded == null || kind == null ||
-        loaded.opcode != Opcode.SGET_OBJECT || (loaded as OneRegisterInstruction).registerA != kindArgument ||
+    if (call.registerCount != 2 || call.registerC != self || loaded == null || kind == null ||
+        loaded.opcode != Opcode.SGET_OBJECT || (loaded as OneRegisterInstruction).registerA != call.registerD ||
         kind.type != list.parameterTypes[0].toString()
     ) {
-        throw PatchException("$FULL_SCREEN_BARS_PATCH: the shared-reel check doesn't ask for the story's stickers of one kind")
-    }
-    if (static) {
-        val helper = classDefByOrNull(list.definingClass)
-        val method = helper?.methods?.singleOrNull {
-            it.name == list.name && it.returnType == list.returnType &&
-                it.parameterTypes.map(CharSequence::toString) == list.parameterTypes.map(CharSequence::toString)
-        }
-        if (helper == null || method == null || !AccessFlags.PUBLIC.isSet(helper.accessFlags) || !AccessFlags.PUBLIC.isSet(method.accessFlags)) {
-            throw PatchException("$FULL_SCREEN_BARS_PATCH: the story's sticker list $list can't be called from the story binder")
-        }
+        throw PatchException("$FULL_SCREEN_BARS_PATCH: the shared-reel check doesn't ask the story for one kind of sticker")
     }
     return SharedPostStickers(
         ImmutableFieldReference(kind.definingClass, kind.name, kind.type),
         ImmutableMethodReference(list.definingClass, list.name, list.parameterTypes, list.returnType),
-        static,
     )
 }
 
 /**
  * Instagram's own check of whether a story shares a reel (#618), ReelItem.A0w on 454: the story's
  * one no-argument boolean that reads the ProductType a reel has, which it compares a media sticker's
- * product type with. From 459 Redex makes it a static method of another class taking just the story
- * (028F.A0C on 386513489), so the static booleans taking just a story that read that constant count
- * too. That constant is the field ProductType's static initializer stores right after naming [CLIPS].
+ * product type with. That constant is the field ProductType's static initializer stores right after
+ * naming [CLIPS].
  */
 private fun BytecodePatchContext.findSharedReelCheck(): Method {
     val productType = classDefByOrNull(REEL_PRODUCT_TYPE)
@@ -778,19 +705,13 @@ private fun BytecodePatchContext.findSharedReelCheck(): Method {
         }
     }?.toString() ?: throw PatchException("$FULL_SCREEN_BARS_PATCH: ProductType names $CLIPS ${named.size} times, or keeps it nowhere")
     val item = classDefByOrNull(STORY_REEL_ITEM) ?: throw PatchException("$FULL_SCREEN_BARS_PATCH: $STORY_REEL_ITEM isn't in this Instagram")
-    fun Method.readsClips() = implementation?.instructions?.any {
-        it.opcode == Opcode.SGET_OBJECT && (it as ReferenceInstruction).reference.toString() == clips
-    } == true
-    val own = item.methods.filter { method ->
+    val checks = item.methods.filter { method ->
         method.returnType == "Z" && method.parameterTypes.isEmpty() &&
-            !AccessFlags.STATIC.isSet(method.accessFlags) && !AccessFlags.PRIVATE.isSet(method.accessFlags) && method.readsClips()
+            !AccessFlags.STATIC.isSet(method.accessFlags) && !AccessFlags.PRIVATE.isSet(method.accessFlags) &&
+            method.implementation?.instructions?.any {
+                it.opcode == Opcode.SGET_OBJECT && (it as ReferenceInstruction).reference.toString() == clips
+            } == true
     }
-    val outlined = classesAccessing(REEL_PRODUCT_TYPE, clips.substringAfter("->").substringBefore(":"), Opcode.SGET_OBJECT)
-        .filter { it.type != STORY_REEL_ITEM }.flatMap { it.methods }.filter { method ->
-            method.returnType == "Z" && method.parameterTypes.map(CharSequence::toString) == listOf(STORY_REEL_ITEM) &&
-                AccessFlags.STATIC.isSet(method.accessFlags) && method.readsClips()
-        }
-    val checks = own + outlined
     return checks.singleOrNull()
         ?: throw PatchException("$FULL_SCREEN_BARS_PATCH: $STORY_REEL_ITEM has ${checks.size} checks for a shared reel, not one")
 }
@@ -840,7 +761,7 @@ internal fun BytecodePatchContext.layStoriesOutAsTheyBind() {
             if-eqz v$item, :ask
             move-object/from16 v0, v$item
             sget-object v1, ${stickers.kind}
-            ${if (stickers.static) "invoke-static { v1, v0 }" else "invoke-virtual { v0, v1 }"}, ${stickers.list}
+            invoke-virtual { v0, v1 }, ${stickers.list}
             move-result-object v1
             invoke-static { v1 }, $SHARES_POST_HOOK
             move-result v1

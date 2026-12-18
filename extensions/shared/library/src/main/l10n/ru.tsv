@@ -3006,18 +3006,22 @@ Choose the Ghost mode button tint. Restart Instagram to see a change.	Выбер
 Developer options	Параметры разработчика
 Directly open MetaConfig	Сразу открывать MetaConfig
 Ghost mode button color	Цвет кнопки режима призрака
+Glass ring on the chat's avatar	Стеклянное кольцо вокруг фото чата
 Hold a message with text and tap Translate. Google Translate's pop-up opens over the chat, or, without the Translate app, Google Translate on the web translates it into Tamil.	Удерживайте сообщение с текстом и нажмите «Перевести». Над чатом откроется окно Google Переводчика, а без приложения Переводчик Google Переводчик в браузере переведёт его на тамильский.
 Imported %1$d mapping entries. Restart Instagram to show names in MetaConfig.	Импортировано записей: %1$d. Перезапустите Instagram, чтобы увидеть названия в MetaConfig.
 Instagram	Instagram
 Invisible Share touch area	Невидимая область нажатия «Поделиться»
 No app can translate this	Нет приложения для перевода
 Open MetaConfig directly when long pressing Home.	Открывать MetaConfig сразу при долгом нажатии на «Главную».
+Puts a ring of glass round the profile picture in a chat's top bar.	Добавляет стеклянное кольцо вокруг фото профиля в верхней панели чата.
 Takes away the round button a reel shows in clear mode. Leave clear mode from the reel's menu, or with a pinch when Pinch for clear mode is on.	Убирает круглую кнопку, которую reel показывает в чистом режиме. Выйти из чистого режима можно через меню reel или щипком, если включён «Щипок для чистого режима».
 That mapping file couldn't be read. No changes were made.	Не удалось прочитать этот файл сопоставлений. Ничего не изменено.
+The name, status and icons in a chat's top bar turn white over a dark, colourful or photo theme, so they read on the glass. Over a light chat they keep Instagram's colour.	Имя, статус и значки в верхней панели чата становятся белыми на тёмной, цветной или фото-теме, чтобы их было видно на стекле. На светлом чате они сохраняют цвет Instagram.
 There's no file picker. Try again.	Нет средства выбора файлов. Попробуйте ещё раз.
 Translate chat messages	Перевод сообщений в чате
 Unlocks Instagram's developer options by long pressing the Home tab.	Открывает параметры разработчика Instagram по долгому нажатию на вкладку «Главная».
 Upload developer names mapping	Загрузить сопоставление имён разработчика
+White text over dark chat themes	Белый текст на тёмных темах чата
 A double tap near the top of a reel opens its share sheet instead of liking it, in clear mode too. A double tap anywhere else works as before.	Двойное касание у верхнего края reel открывает меню «Поделиться» вместо отметки «Нравится», в том числе в чистом режиме. Двойное касание в другом месте работает как прежде.
 Double tap the top to share	Двойное касание сверху, чтобы поделиться
 Share area	Область «Поделиться»

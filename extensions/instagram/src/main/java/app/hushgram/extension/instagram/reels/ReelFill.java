@@ -139,25 +139,6 @@ public final class ReelFill {
         }
     }
 
-    /** What a reel given the tab bar's room is counted under. */
-    static final String COUNT_TAB_BAR_ROOM = "reels given the tab bar's room";
-
-    /**
-     * Asked as the Reels viewer takes its tab bar's height, [room], off each reel. Instagram's newer bar keeps that
-     * much free even with the glass pill floating over the reel, a black strip behind the pill. 0 while the reel runs
-     * behind the bar ({@link #tabBarRoom}), and Instagram's own [room] otherwise or when anything throws.
-     */
-    public static int keptForTheTabBar(int room) {
-        try {
-            if (!Utils.settingsReady() || !tabBarRoom()) return room;
-            HookStatus.counted(FamilyNames.FULL_SCREEN_BARS, COUNT_TAB_BAR_ROOM);
-            return 0;
-        } catch (Throwable failure) {
-            HookStatus.threw(FamilyNames.FULL_SCREEN_BARS, "reel tab bar room", failure);
-            return room;
-        }
-    }
-
     /** What a reel's cover and video narrowed to the reel's shape are counted under. */
     static final String COUNT_FITTED_VIDEO = "reel videos kept to their shape";
 

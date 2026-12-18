@@ -1095,9 +1095,7 @@ tasks {
     // The README tests read the README and the patch list, both outside this module. Declare
     // those inputs so Gradle reruns them when either changes.
     test {
-        // Area partitions run after the core tests, and still run when a core test fails, so
-        // one failing area never hides a core failure (and the other way round).
-        finalizedBy(patchAreaTasks)
+        dependsOn(patchAreaTasks)
         exclude(patchCoreTestExcludes)
         reports.junitXml.outputLocation.set(layout.buildDirectory.dir("test-results/test/core"))
         binaryResultsDirectory.set(layout.buildDirectory.dir("test-binary-results/core"))

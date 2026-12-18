@@ -43,7 +43,6 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.os.Trace;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
@@ -184,18 +183,6 @@ public final class GlassTabBar {
             if (id == null) IDS.remove(name);
             else IDS.put(name, id);
         }
-    }
-
-    /** Stands in for the theme's tab bar height in a test, whose app has none of Instagram's attributes. */
-    @Nullable static Integer themeBarHeightForTests;
-
-    /** The tab bar's height in px in [context]'s theme, which Instagram stops its screens at, or 0 without one. */
-    private static int themeBarHeight(Context context) {
-        if (themeBarHeightForTests != null) return themeBarHeightForTests;
-        int attr = context.getResources().getIdentifier("tabBarHeight", "attr", Utils.resourcePackage(context));
-        TypedValue value = new TypedValue();
-        if (attr == 0 || !context.getTheme().resolveAttribute(attr, value, true) || value.type != TypedValue.TYPE_DIMENSION) return 0;
-        return TypedValue.complexToDimensionPixelOffset(value.data, context.getResources().getDisplayMetrics());
     }
 
     /** The number of the id called [name] in [context]'s app, or 0 when there isn't one. */
@@ -2544,8 +2531,6 @@ public final class GlassTabBar {
         private int contentMargin = -1;
         /** The height Instagram gave the bar, before this changed it: what it sizes the screens above it by. */
         private int originalBarHeight = -1;
-        /** {@link GlassTabBar#themeBarHeight}, read once for this bar. */
-        private int themeBarHeight = -1;
         /** The height this last gave the bar, to tell Instagram's changes from ours, or -1 before the first. */
         private int lastBarHeight = -1;
         /** The tab that was selected as of the last frame, to notice a change the bar's own drawing can't see. */
@@ -3339,14 +3324,6 @@ public final class GlassTabBar {
             return dp(FIT_GAP_DP);
         }
 
-        /**
-         * The bar's height with [kept] of Instagram's own left out of a Tall bar's cap: room the pill doesn't take, over
-         * or under the tabs or for the navigation bar. Counted in, it left a Tall pill no taller than Standard.
-         */
-        private int barHeightOver(int kept) {
-            return barHeightPx(height, originalBarHeight - kept, density) + kept;
-        }
-
         /** How far a compact pill is drawn in from the top and bottom, beyond the gap. */
         private int pillInset() {
             return pillInsetPx(height, bar.getHeight() - room - emptyAbove - emptyUnder, gap(), density);
@@ -3547,7 +3524,7 @@ public final class GlassTabBar {
             // answer Instagram had last: given the real height on Reels, it came back to Home thinner (#1062).
             int counted = navGiven > 0 && originalBottom >= navGiven && originalBarHeight > navGiven ? navGiven : 0;
             if (params != null && params.height > 0) {
-                int wanted = barHeightOver(emptyAbove + Math.max(emptyUnder, counted)) + room;
+                int wanted = barHeightPx(height, originalBarHeight - counted, density) + counted + room;
                 if (params.height != wanted) {
                     params.height = wanted;
                     bar.setLayoutParams(params);
@@ -3655,7 +3632,7 @@ public final class GlassTabBar {
             boolean keep = reelsKeepTheSlot(bar, id(holder.getContext(), REELS_TAB));
             // The room Instagram's newer bar keeps above its tabs stays out of the pill, so the reel stops at the
             // pill's top there too, not at the bar's: that room was a band of black over the pill (#1019).
-            int slot = reelsMargin(barHeightOver(emptyAbove + emptyUnder) + lift - emptyAbove);
+            int slot = reelsMargin(barHeightPx(height, originalBarHeight, density) + lift - emptyAbove);
             boolean behind = reelsRunBehind(Settings.GLASS_TAB_BAR_REELS_BEHIND.get(),
                     Settings.GLASS_TAB_BAR_REELS_HIDE.get());
             int wanted = reelsViewerMargin(keep, behind, slot);
@@ -3941,19 +3918,12 @@ public final class GlassTabBar {
          * margin gets the pill's height instead, and none at all while the content runs behind the bar. A
          * margin of anything else, such as 0 while Instagram hides its bar, is left alone. Where the tabs
          * swipe sideways, Home's pager is the content's sibling, beside the bar, and gets the same.
-         * 459 stops its pager at the theme's bar height, shorter than the bar it lays out, so under a floating pill
-         * that margin goes too: it was a black strip under every reel.
          */
         private void keepScreensAboveTheBar(ViewGroup content, @Nullable ViewGroup.LayoutParams params) {
             if (originalBarHeight <= 0 || params == null || params.height <= 0) return;
             int wanted = floating ? 0 : params.height;
             if (wanted == originalBarHeight) return;
-            int pager = id(content.getContext(), SWIPE_PAGER);
-            int moved = screensAboveTheBar(content, pager, originalBarHeight, wanted, lifted);
-            if (floating && themeBarHeight < 0) themeBarHeight = themeBarHeight(content.getContext());
-            if (floating && themeBarHeight > 0 && themeBarHeight != originalBarHeight) {
-                moved += screensAboveTheBar(content, pager, themeBarHeight, wanted, lifted);
-            }
+            int moved = screensAboveTheBar(content, id(content.getContext(), SWIPE_PAGER), originalBarHeight, wanted, lifted);
             if (moved > 0) screensMoved = true;
             movedForReels("put the screens above the bar", moved, wanted);
         }

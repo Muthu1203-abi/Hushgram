@@ -1,12 +1,12 @@
 # Muthu
 
 **App:** Instagram (`com.instagram.android`)  
-**Version:** 459.0.0.47.68  
+**Version:** 458.0.0.58.163  
 **Patches:** 218
 
 ## Muthu's changes from upstream HushGram
 
-This is a modified HushGram build, updated by Muthu on 17 December 2026. The upstream HushGram code and notices remain under GPL-3.0; this repository keeps the same license.
+This is a modified HushGram build, updated by Muthu on 14 December 2026. The upstream HushGram code and notices remain under GPL-3.0; this repository keeps the same license.
 
 - **Glass tab bar from HushGram:** the floating Liquid glass pill, glass chat top bars and the rest of HushGram's Liquid glass page, in place of the earlier southstar21 Liquid Glass bar.
 - **Clear Mode Share touch:** tapping the hidden Share-button area opens Share without the tap pausing the Reel.

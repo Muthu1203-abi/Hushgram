@@ -23,6 +23,7 @@ import org.robolectric.RuntimeEnvironment;
 import java.util.EnumSet;
 import java.util.List;
 
+import app.hushgram.extension.instagram.download.FeedDownloadButton;
 import app.hushgram.extension.shared.SettingsContextRule;
 import app.hushgram.extension.shared.diagnostics.HookStatus;
 import app.hushgram.extension.shared.settings.BaseSettings;
@@ -87,7 +88,7 @@ public class GhostTabStrokeTest {
         assertFalse("one of its switches is off, so Ghost mode is", GhostTabStroke.showingForTests(direct));
     }
 
-    @Test public void theIconStrokeTakesThePickedTintAndInstagramsLeavesTheIconAlone() {
+    @Test public void theIconStrokeTakesThePickedTintOrInstagramColour() {
         ghost(true);
         GhostTabStroke.watch(direct, Tab.DIRECT);
 
@@ -99,7 +100,7 @@ public class GhostTabStrokeTest {
 
         Settings.GHOST_INDICATOR_COLOR.save(GhostIndicatorColor.INSTAGRAM);
         GhostTabStroke.refresh();
-        assertFalse("Instagram's own tint stays, so the icon shows on a dark reel too", GhostTabStroke.showingForTests(direct));
+        assertEquals(FeedDownloadButton.iconColor(context), GhostTabStroke.colorForTests(direct));
     }
 
     @Test public void pauseRestoresTheIconAndResumeTintsItAgain() {

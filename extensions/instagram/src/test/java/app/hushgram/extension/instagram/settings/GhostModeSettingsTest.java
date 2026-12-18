@@ -138,8 +138,7 @@ public class GhostModeSettingsTest {
         assertSame(row, privacy.getPreference(0));
         assertEquals(HushgramPreferenceFragment.GHOST_PICKS_ROW, privacy.getPreference(1).getKey());
         assertEquals(Settings.GHOST_TAB_TARGET.key, privacy.getPreference(2).getKey());
-        assertEquals(Settings.GHOST_INDICATOR_COLOR.key, privacy.getPreference(3).getKey());
-        assertEquals(Settings.HIDE_ADS.key, privacy.getPreference(4).getKey());
+        assertEquals(Settings.HIDE_ADS.key, privacy.getPreference(3).getKey());
         assertNull("no block switch without its patch", own(Settings.BLOCK_GHOST_ACTIONS));
     }
 
@@ -157,9 +156,8 @@ public class GhostModeSettingsTest {
         assertFalse("off to start", block.isChecked());
         PreferenceGroup privacy = ghost().getParent();
         assertEquals(Settings.GHOST_TAB_TARGET.key, privacy.getPreference(2).getKey());
-        assertEquals(Settings.GHOST_INDICATOR_COLOR.key, privacy.getPreference(3).getKey());
-        assertSame(block, privacy.getPreference(4));
-        assertEquals(Settings.HIDE_ADS.key, privacy.getPreference(5).getKey());
+        assertSame(block, privacy.getPreference(3));
+        assertEquals(Settings.HIDE_ADS.key, privacy.getPreference(4).getKey());
         assertFalse("it isn't one of the switches Ghost mode turns", GhostMode.switches(build).contains(Settings.BLOCK_GHOST_ACTIONS));
     }
 

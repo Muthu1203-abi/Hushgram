@@ -3861,18 +3861,22 @@ Choose the Ghost mode button tint. Restart Instagram to see a change.	고스트 
 Developer options	개발자 옵션
 Directly open MetaConfig	MetaConfig 바로 열기
 Ghost mode button color	고스트 모드 버튼 색
+Glass ring on the chat's avatar	채팅 프로필 사진의 유리 테두리
 Hold a message with text and tap Translate. Google Translate's pop-up opens over the chat, or, without the Translate app, Google Translate on the web translates it into Tamil.	텍스트가 있는 메시지를 길게 누르고 번역을 탭하세요. 채팅 위에 Google 번역 팝업이 열리고, 번역 앱이 없으면 웹의 Google 번역이 타밀어로 번역합니다.
 Imported %1$d mapping entries. Restart Instagram to show names in MetaConfig.	매핑 항목 %1$d개를 가져왔습니다. MetaConfig에 이름을 표시하려면 Instagram을 다시 시작하세요.
 Instagram	Instagram
 Invisible Share touch area	보이지 않는 공유 터치 영역
 No app can translate this	이 내용을 번역할 앱이 없습니다
 Open MetaConfig directly when long pressing Home.	홈을 길게 누르면 MetaConfig를 바로 엽니다.
+Puts a ring of glass round the profile picture in a chat's top bar.	채팅 상단 바의 프로필 사진 둘레에 유리 테두리를 둡니다.
 Takes away the round button a reel shows in clear mode. Leave clear mode from the reel's menu, or with a pinch when Pinch for clear mode is on.	릴스가 클리어 모드에서 보여 주는 둥근 버튼을 없앱니다. 릴스 메뉴에서, 또는 '핀치로 클리어 모드'가 켜져 있으면 핀치로 클리어 모드를 나가세요.
 That mapping file couldn't be read. No changes were made.	매핑 파일을 읽을 수 없습니다. 변경된 내용이 없습니다.
+The name, status and icons in a chat's top bar turn white over a dark, colourful or photo theme, so they read on the glass. Over a light chat they keep Instagram's colour.	채팅 상단 바의 이름, 상태, 아이콘이 어둡거나 화려하거나 사진 테마 위에서 흰색으로 바뀌어 유리 위에서도 읽힙니다. 밝은 채팅에서는 Instagram의 색을 유지합니다.
 There's no file picker. Try again.	파일 선택기가 없습니다. 다시 시도하세요.
 Translate chat messages	채팅 메시지 번역
 Unlocks Instagram's developer options by long pressing the Home tab.	홈 탭을 길게 누르면 Instagram 개발자 옵션이 열립니다.
 Upload developer names mapping	개발자 이름 매핑 업로드
+White text over dark chat themes	어두운 채팅 테마에서 흰색 글자
 A light tick each time the highlight slides past a tab, so it follows the bar as you tap or swipe between screens.	하이라이트가 탭을 지날 때마다 가벼운 진동이 울려, 탭하거나 화면 사이를 넘길 때 막대를 따라갑니다.
 Slide across the tabs	탭 사이 밀어서 이동
 Put a finger on the tab bar and slide it sideways. A highlight follows your finger, and letting go opens the tab under it. Taps and long presses on a tab work as before. It works with or without Glass tab bar. Restart Instagram after changing it.	탭 바에 손가락을 대고 옆으로 미세요. 하이라이트가 손가락을 따라가고, 손을 떼면 그 아래의 탭이 열립니다. 탭을 누르거나 길게 누르는 동작은 그대로입니다. 유리 탭 바를 켜든 끄든 작동합니다. 변경한 뒤에는 Instagram을 다시 시작하세요.

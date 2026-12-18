@@ -86,7 +86,9 @@ public final class CommentTranslate {
 
     /** Whether Instagram offers to translate [comment] and it still shows as written. */
     private static boolean offered(AutoTranslate.Reads host, Object comment) {
-        return AutoTranslate.ORIGINAL.equals(AutoTranslate.nameOf(host.state(comment)));
+        Object state = host.state(comment);
+        return state instanceof Enum
+                && AutoTranslate.ORIGINAL.equals(AutoTranslate.stateName(((Enum<?>) state).name()));
     }
 
     /** The row on hand showing [text] as written with See translation under it, or null. */

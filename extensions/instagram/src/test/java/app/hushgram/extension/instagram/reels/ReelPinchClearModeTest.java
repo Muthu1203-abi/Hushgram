@@ -111,44 +111,35 @@ public class ReelPinchClearModeTest {
         assertSame(why + ": no circle or tap", without, ReelPinchClearMode.exitPart(without, with));
     }
 
-    /** Whether a hook of the family was asked anything since the last clear. */
-    private static boolean asked() {
-        return HookStatus.report().toString().contains(FamilyNames.REEL_DECLUTTER);
-    }
-
     @Test
-    public void aPinchGoesToClearModeOnlyWhileTheSwitchIsOn() {
-        Object reel = new Object();
-        ReelPinchClearMode.scaled(reel);
-        assertFalse("off, nothing is asked", asked());
+    public void thePinchFlagSaysYesOnlyWhileTheSwitchIsOn() {
+        assertFalse("off, Instagram's no", ReelPinchClearMode.pinch(0));
+        assertTrue("off, Instagram's yes", ReelPinchClearMode.pinch(1));
 
         Settings.PINCH_CLEAR_MODE.save(true);
-        ReelPinchClearMode.scaled(null);
-        assertFalse("no reel asks nothing", asked());
-        ReelPinchClearMode.scaled(reel);
-        assertTrue("on, the pinch goes to clear mode", asked());
+        assertTrue(ReelPinchClearMode.pinch(0));
+        assertTrue(ReelPinchClearMode.pinch(1));
+        assertTrue("any nonzero answer is yes", ReelPinchClearMode.pinch(-1));
 
-        HookStatus.clear();
         Settings.PINCH_CLEAR_MODE.save(false);
-        ReelPinchClearMode.scaled(reel);
-        assertFalse("read at each pinch", asked());
+        assertFalse("read at each pinch", ReelPinchClearMode.pinch(0));
     }
 
     @Test
-    public void pausedOrUnreadyAPinchAsksNothing() {
-        Object reel = new Object();
+    public void pausedOrUnreadyThePinchFlagIsInstagrams() {
         Settings.PINCH_CLEAR_MODE.save(true);
         BaseSettings.PAUSED.save(true);
         PauseForTests.pause(HushgramPause.Reason.SWITCH);
-        ReelPinchClearMode.scaled(reel);
-        assertFalse("paused", asked());
+        assertFalse("paused", ReelPinchClearMode.pinch(0));
+        assertTrue("paused keeps Instagram's yes", ReelPinchClearMode.pinch(1));
         BaseSettings.PAUSED.save(false);
         PauseForTests.resume();
+        assertTrue(ReelPinchClearMode.pinch(0));
 
-        SettingsContextRule.withoutContext(() -> ReelPinchClearMode.scaled(reel));
-        assertFalse("unready", asked());
-        ReelPinchClearMode.scaled(reel);
-        assertTrue("ready again", asked());
+        SettingsContextRule.withoutContext(() -> {
+            assertFalse("unready", ReelPinchClearMode.pinch(0));
+            assertTrue(ReelPinchClearMode.pinch(1));
+        });
     }
 
     @Test
@@ -180,9 +171,7 @@ public class ReelPinchClearModeTest {
         Settings.PINCH_ZOOM_REELS.save(true);
         build(EnumSet.of(PatchFamily.REEL_DECLUTTER, PatchFamily.REEL_ZOOM));
         assertStock("two fingers zoom, so a pinch can't leave clear mode");
-        HookStatus.clear();
-        ReelPinchClearMode.scaled(new Object());
-        assertFalse("and a pinch the zoom takes asks nothing", asked());
+        assertTrue("the pinch flag still says yes", ReelPinchClearMode.pinch(0));
 
         build(EnumSet.of(PatchFamily.REEL_DECLUTTER));
         assertHidden("a saved Pinch to zoom without its patch takes no pinch");

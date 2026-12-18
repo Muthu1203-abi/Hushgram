@@ -10,7 +10,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.instagram.media.background.RESUME
-import app.morphe.patches.instagram.media.background.playInternalCallers
 import app.morphe.patches.instagram.media.resume.PLAYBACK_COMPLETED
 import app.morphe.patches.instagram.media.resume.SEEK
 import app.morphe.patches.instagram.media.resume.findPlayerVideoId
@@ -328,13 +327,10 @@ internal class RestartSites(val position: Method, val length: Method, val seek: 
  * Finds [RestartSites] in the player the way Resume long videos and Play in background do. The
  * position is the int reader loading [DAY_MS], which it answers 0 past, and the length the other
  * one narrowing a long. The seek is the one (int, boolean, boolean) loading each of [SEEK], and the
- * play the one (String, boolean) loading [RESUME] and calling playInternal, itself or through one of
- * the player's static helpers ([playInternalCallers]).
+ * play the one (String, boolean) loading [RESUME] and calling playInternal.
  */
 internal fun BytecodePatchContext.findRestart(loop: LoopSites): RestartSites {
-    val playerClass = classDefBy(loop.player)
-    val methods = playerClass.methods.filter { !AccessFlags.STATIC.isSet(it.accessFlags) && it.implementation != null }
-    val playsInternal = playInternalCallers(playerClass, loop.playInternal)
+    val methods = classDefBy(loop.player).methods.filter { !AccessFlags.STATIC.isSet(it.accessFlags) && it.implementation != null }
     fun single(what: String, filter: (Method) -> Boolean): Method {
         val found = methods.filter(filter)
         return found.singleOrNull() ?: throw PatchException("$PATCH: expected one $what in ${loop.player}, found ${found.size}")
@@ -350,7 +346,7 @@ internal fun BytecodePatchContext.findRestart(loop: LoopSites): RestartSites {
     }
     val play = single("(String, boolean) play loading \"$RESUME\" and calling playInternal") { method ->
         method.returnType == "V" && method.parameterTypes.map(Any::toString) == listOf(STRING, "Z") &&
-            loadsString(method, RESUME) && method.code().any { it.methodReference()?.key() in playsInternal }
+            loadsString(method, RESUME) && method.code().any { it.methodReference()?.key() == loop.playInternal }
     }
     val hidden = listOf(position, length, seek, play).filter { !AccessFlags.PUBLIC.isSet(it.accessFlags) }
     if (hidden.isNotEmpty()) throw PatchException("$PATCH: the extension can't call ${hidden.joinToString { it.key() }}, not public")
