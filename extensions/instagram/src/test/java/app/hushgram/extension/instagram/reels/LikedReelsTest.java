@@ -220,6 +220,58 @@ public class LikedReelsTest {
         assertNull("another viewer's", LikedPages.next(Collections.singletonList(R1)));
     }
 
+    /** A reel below the likes read before is searched for from the page after them, not from your newest like. */
+    @Test
+    public void aReelBelowTheLikesReadGoesOnFromThem() throws Exception {
+        likes(new String[] {R1}, reels(0, 20), reels(20, 20), new String[] {R5, R2});
+        open(R1);
+        Utils.awaitBackgroundTasksForTests();
+        assertEquals(Arrays.asList(null, "1"), asked);
+        asked.clear();
+        open(R2);
+        assertEquals(Collections.emptyList(), swiped(R2));
+        assertEquals("from the page after the ones read", Arrays.asList("2", "3"), asked);
+    }
+
+    /** A reel liked since the likes were read isn't below them, so the search starts over from your newest like. */
+    @Test
+    public void aReelLikedSinceStartsOver() throws Exception {
+        String[][][] feed = {{{R1}, reels(0, 20), {R2}}};
+        LikedReels.likesWith((builder, after) -> {
+            asked.add(after);
+            String[][] pages = feed[0];
+            int at = after == null ? 0 : Integer.parseInt(after);
+            return new LikedPages.Page(Arrays.asList(pages[at]), at + 1 < pages.length ? String.valueOf(at + 1) : null);
+        });
+        open(R1);
+        Utils.awaitBackgroundTasksForTests();
+        feed[0] = new String[][] {{R5, R1}, reels(0, 20), {R2}};
+        asked.clear();
+        open(R5);
+        List<String> expected = new ArrayList<>();
+        expected.add(R1);
+        expected.addAll(Arrays.asList(reels(0, 20)));
+        expected.add(R2);
+        assertEquals(expected, swiped(R5));
+        assertEquals(Arrays.asList("2", null, "1", "2"), asked);
+    }
+
+    /** With Likes sorted oldest first the grid's reels run the other way from the request's, so they're all. */
+    @Test
+    public void likesSortedOldestFirstKeepTheGridsReelsAlone() throws Exception {
+        LikedPages.forget();
+        List<String> opened = Arrays.asList(R3, R2);
+        LikedPages.start(opened, after -> new LikedPages.Page(Arrays.asList(R1, R2, R3, R4), null));
+        List<String> ids = new ArrayList<>();
+        for (int i = 0; i < 50; i++) {
+            Utils.awaitBackgroundTasksForTests();
+            List<String> next = LikedPages.next(opened);
+            if (next == null) break;
+            ids.addAll(next);
+        }
+        assertEquals(Collections.emptyList(), ids);
+    }
+
     /** With no grid to read, the viewer opens on the tapped reel alone. */
     @Test
     public void noGridOpensOnTheTappedReelAlone() {
