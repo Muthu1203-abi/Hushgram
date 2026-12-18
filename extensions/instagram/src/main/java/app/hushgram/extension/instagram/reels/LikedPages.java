@@ -105,8 +105,13 @@ final class LikedPages {
     private final List<String> opened;
     /** The keys of the reels the viewer opened with, any of which starts the reels after it. */
     private final Set<String> starts = new HashSet<>();
+    /** The key of the tapped reel, the first the viewer opened with. */
+    @Nullable private final String tappedKey;
     private final Function<String, Page> pages;
-    private final Known reading;
+    /** The liked reels this one reads into: those kept from before, or new ones from your newest like. */
+    private Known reading;
+    /** Whether the search went on from the page after the kept ones, so it starts over once at the end. */
+    private boolean fromKept;
     private final Set<String> seen = new HashSet<>();
     private final ArrayDeque<String> ready = new ArrayDeque<>();
     @Nullable private String after;
@@ -124,6 +129,7 @@ final class LikedPages {
             starts.add(key);
             seen.add(key);
         }
+        tappedKey = opened.isEmpty() ? null : SeenReels.key(opened.get(0));
         Known kept = known;
         if (kept == null || !kept.fresh()) {
             reading = new Known();
@@ -131,29 +137,57 @@ final class LikedPages {
         }
         int at;
         boolean last;
+        boolean reversed = false;
+        int read;
         // The viewer before may still be adding a page to it.
         synchronized (kept) {
             at = kept.indexOfAny(starts);
+            read = kept.ids.size();
             if (at >= 0) {
-                for (int i = at + 1; i < kept.ids.size(); i++) {
-                    String id = kept.ids.get(i);
-                    if (seen.add(SeenReels.key(id))) ready.add(id);
+                reversed = reversed(SeenReels.key(kept.ids.get(at)));
+                if (reversed) {
+                    ended = true;
+                } else {
+                    for (int i = at + 1; i < kept.ids.size(); i++) {
+                        String id = kept.ids.get(i);
+                        if (seen.add(SeenReels.key(id))) ready.add(id);
+                    }
+                    after = kept.after;
+                    ended = kept.ended;
                 }
+            } else if (!kept.ended) {
                 after = kept.after;
-                ended = kept.ended;
             }
             last = kept.ended;
         }
-        if (at < 0) {
-            reading = new Known();
+        if (at >= 0) {
+            // The pages before it were read already: go on after the last of them.
+            reading = kept;
+            found = true;
+            int queued = ready.size();
+            boolean other = reversed;
+            Logger.printDebug(() -> "Liked reels: found among the " + read + " reels read before, "
+                    + (other ? "but Likes is sorted oldest first, so the grid's reels are all"
+                    : queued + " ready after it" + (last ? ", the last of your likes" : "")));
             return;
         }
-        // The pages before it were read already: go on after the last of them.
-        reading = kept;
-        found = true;
-        int queued = ready.size();
-        Logger.printDebug(() -> "Liked reels: found among the " + (at + 1) + "+ reels read before, "
-                + queued + " ready after it" + (last ? ", the last of your likes" : ""));
+        if (!last) {
+            // Not among the ones read: it's further down, or liked since, so go on from there, then start over.
+            reading = kept;
+            fromKept = true;
+            Logger.printDebug(() -> "Liked reels: not among the " + read + " reels read before, going on after them");
+            return;
+        }
+        reading = new Known();
+    }
+
+    /**
+     * Whether a viewer opened with more than the tapped reel met [key], one of them, before the tapped
+     * one: Likes on screen is sorted oldest first, the other way from Instagram's request, so the reels
+     * after the grid's aren't the next ones on screen.
+     */
+    private boolean reversed(@Nullable String key) {
+        return opened.size() > 1 && key != null && !key.equals(tappedKey);
     }
 
     /** Starts loading the likes after [tapped], the one reel its viewer opened with, each page read by [pages] from what asks for it. */
@@ -278,6 +312,10 @@ final class LikedPages {
             if (key == null) continue;
             if (!found) {
                 found = starts.contains(key);
+                if (found && reversed(key)) {
+                    end("Likes is sorted oldest first, so the grid's reels are all");
+                    return true;
+                }
             } else if (seen.add(key)) {
                 ready.add(id);
             }
@@ -285,6 +323,15 @@ final class LikedPages {
         Logger.printDebug(() -> "Liked reels: page " + asked + " of your likes has " + page.reels.size() + " reels, "
                 + (found ? (ready.size() - before) + " of them after the ones opened" : "not the tapped one yet"));
         if (ready.size() > before) notifyAll();
+        if (last && !found && fromKept) {
+            // Gone past every like from the kept ones on: a reel liked since is above them, so start over.
+            fromKept = false;
+            after = null;
+            reading = new Known();
+            if (running == this) known = reading;
+            Logger.printDebug(() -> "Liked reels: not after the reels read before, starting over from your newest like");
+            return false;
+        }
         if (last) {
             end(found ? "your likes end there" : "the tapped reel isn't in them");
             return true;
