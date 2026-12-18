@@ -53,6 +53,23 @@ internal object HomeFeedResponseFingerprint : Fingerprint(
 /** Home's store of the items it last showed, read back at the next start. Its name is kept. */
 internal const val FEED_MEDIA_CACHE = "Lcom/instagram/mainfeed/network/FeedMediaCache;"
 
+@Suppress("unused")
+val hideHomeFeedPatch = bytecodePatch(
+    name = "Hide the home feed",
+    description = "Empties your home feed on purpose, so Home shows only the stories row. Profiles, Explore and " +
+        "Reels still show posts. Starts off. Turn it on in HushGram settings > Feed.",
+    default = true,
+) {
+    category("Feed")
+    dependsOn(settingsPatch, instagramExtensionPatch, emptiedFeedEndPatch, emptiedPageHeaderPatch)
+    compatibleWith(*AppCompatibilities.instagram())
+
+    execute {
+        requireStatusMethod("homeFeed")
+        filterHomeFeedItems()
+        enableStatus("homeFeed")
+    }
+}
 
 private fun refuse(patch: String, detail: String): Nothing = throw PatchException("$patch: $detail")
 

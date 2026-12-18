@@ -40,6 +40,40 @@ private val TURN_SHAPE = listOf(Opcode.INT_TO_FLOAT, Opcode.FLOAT_TO_DOUBLE, Opc
 
 private fun refuse(detail: String): Nothing = throw PatchException("$PATCH: $detail")
 
+/**
+ * Puts a back and a next arrow on each feed carousel (#417).
+ *
+ * Instagram's carousel pager slides to a page through one public method taking the page and a speed,
+ * the one Instagram's own buttons call with a speed of 0 (A0S on 453). The patch writes the body of the
+ * extension's [CAROUSEL_TARGETS] bridge to call it, and turns the extension's arrows on. Nothing of
+ * Instagram's code changes: the extension finds each carousel on screen the way Peek at the next
+ * carousel page does, adds the arrows above it and calls the bridge when one is tapped.
+ *
+ * Found and checked before anything changes: a build that differs stops the patch naming what it
+ * couldn't find.
+ */
+@Suppress("unused")
+val carouselArrowsPatch = bytecodePatch(
+    name = "Carousel arrows",
+    description = "Puts a back and a next arrow on a post's carousel in Home and Following, so a tap moves to the " +
+        "next photo or video without a swipe, can move its page dots onto a round pill over the photo, and can " +
+        "take away the page number like 3/5. The next arrow can sit on the left for a left thumb. " +
+        "The pill can be solid, see-through or frosted glass. All of them start off. " +
+        "Turn them on in HushGram settings > Feed.",
+) {
+    category("Feed")
+    dependsOn(settingsPatch, instagramExtensionPatch)
+    compatibleWith(*AppCompatibilities.instagram())
+
+    execute {
+        requireStatusMethod("carouselArrows")
+        val turn = findCarouselTurn()
+        findCarouselTouches()
+        applyCarouselArrows(turn)
+        applyCarouselTouches()
+        enableStatus("carouselArrows")
+    }
+}
 
 /**
  * Endless carousel (#1009): the pager's own onInterceptTouchEvent and onTouchEvent, each an instance

@@ -168,6 +168,7 @@ val fullScreenBarsPatch = bytecodePatch(
         fillReelScreen()
         fillWideReelScreen()
         fitReelScreen()
+        giveReelsTheTabBarsRoom()
         fitReelVideo()
         hideReelCover()
         fillStoryScreen()

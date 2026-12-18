@@ -2,7 +2,7 @@
 
 **App:** Instagram (`com.instagram.android`)  
 **Version:** 459.0.0.47.68  
-**Patches:** 172
+**Patches:** 218
 
 ## Muthu's changes from upstream HushGram
 

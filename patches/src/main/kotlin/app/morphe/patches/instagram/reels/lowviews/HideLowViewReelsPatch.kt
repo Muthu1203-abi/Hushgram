@@ -69,6 +69,37 @@ private const val BOOLEAN = "Ljava/lang/Boolean;"
 private const val DOUBLE = "Ljava/lang/Double;"
 private const val LONG = "Ljava/lang/Long;"
 
+/**
+ * Leaves reels outside numbers the user typed out of the Reels tab: fewer views, likes, comments,
+ * shares or saves than a minimum or more than a maximum, fewer likes or comments for each 1,000
+ * views, a video shorter or longer than asked, or a post older than a number of days. Instagram 453 sends most Reels tab posts
+ * without a view count, so likes judge most of them. Can also put each page's reels newest first, and
+ * judge Home's posts by the same numbers. Reels from accounts the user follows, and reels the user went
+ * to see, stay. In the default selection with its switch off, so nothing changes until the user picks a
+ * number. Asked for in #444 and #780.
+ */
+@Suppress("unused")
+val hideLowViewReelsPatch = bytecodePatch(
+    name = "Hide reels with few views",
+    description = "Leaves out reels in the Reels tab outside numbers you pick: views, likes, comments, shares, " +
+        "saves, likes and comments per 1,000 views, video length and age. Can put reels newest first. Accounts you follow stay. " +
+        "Starts off. Turn it on in HushGram settings > Reels.",
+) {
+    category("Reels")
+    dependsOn(settingsPatch, instagramExtensionPatch, chatViewerModulesPatch)
+    compatibleWith(*AppCompatibilities.instagram())
+
+    execute {
+        requireStatusMethod("lowViewReels")
+        val page = findReelsPage(PATCH)
+        val reads = findLowViewReels()
+        val inserts = findReelsItemInserts(PATCH, LOW_VIEW_REELS)
+        val singles = findReelsSingleInserts(inserts, PATCH, LOW_VIEW_REELS)
+        hideLowViewReels(page, reads, inserts, singles)
+        askForReelsPages(inserts, PATCH)
+        enableStatus("lowViewReels")
+    }
+}
 
 private fun refuse(detail: String): Nothing = throw PatchException("$PATCH: $detail")
 

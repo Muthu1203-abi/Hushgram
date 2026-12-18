@@ -62,7 +62,7 @@ class ReelFillHookTest {
     @Test
     fun theHookIsInTheExtension() {
         for (hook in listOf(FILL_HOOK, FIT_HOOK, FIT_VIDEO_HOOK, FIT_BOX_HOOK, STORY_HOOK, WIDE_HOOK, STORY_BOUND_HOOK, STORY_FRAME_HOOK,
-            SHARES_POST_HOOK, COVER_BOUND_HOOK)) {
+            SHARES_POST_HOOK, COVER_BOUND_HOOK, TAB_BAR_ROOM_HOOK)) {
             val method = ExtensionDex.classDef(hook.substringBefore("->")).methods.single {
                 "${it.name}(${it.parameterTypes.joinToString("")})${it.returnType}" == hook.substringAfter("->")
             }
@@ -638,6 +638,34 @@ class ReelFillHookTest {
             }
         }
         assertEquals("a declared build has no fixture", versions, checked)
+    }
+
+    /**
+     * The Reels tab's viewer takes its tab bar's height off each reel, read from the theme. Right after that read it asks
+     * ReelFill.keptForTheTabBar, whose answer takes the height's place.
+     */
+    @Test
+    fun eachDeclaredBuildAsksBeforeKeepingTheTabBarsRoom() = eachDeclaredBundle { bundle, label ->
+        fun Method.keepsRoom() = AccessFlags.STATIC.isSet(accessFlags) && returnType == "I" &&
+            parameterTypes.map { it.toString() } == listOf(definingClass) &&
+            code().any { it.opcode == Opcode.INSTANCE_OF && it.referenceText() == "Lcom/instagram/modal/ModalActivity;" }
+        val type = FixtureDex.methodsWhere(bundle, { true }) { it.keepsRoom() }.single().definingClass
+        val context = PatchContexts.of(FixtureDex.classes(bundle, setOf(type)).values)
+        val method = context.mutableClassDefBy(type).methods.single { it.keepsRoom() }
+        val before = method.code()
+        val read = before.indices.single { before[it].referenceText()?.endsWith("(Landroid/content/Context;I)I") == true }
+        val native = NeutralNativePath(method)
+
+        context.giveReelsTheTabBarsRoom()
+
+        val code = method.code()
+        val height = (before[read + 1] as OneRegisterInstruction).registerA
+        assertEquals("$label: two instructions added", before.size + 2, code.size)
+        assertEquals("$label: asked right after the read", TAB_BAR_ROOM_HOOK, code[read + 2].referenceText())
+        assertEquals("$label: with the height", height, (code[read + 2] as FiveRegisterInstruction).registerC)
+        assertEquals("$label: the answer", Opcode.MOVE_RESULT, code[read + 3].opcode)
+        assertEquals("$label: in its place", height, (code[read + 3] as OneRegisterInstruction).registerA)
+        native.assertPreserved(label, method, setOf(read + 2, read + 3))
     }
 
     private fun fitsFirst(bundle: File, label: String) {

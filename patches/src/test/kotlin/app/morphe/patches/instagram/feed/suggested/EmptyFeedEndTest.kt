@@ -17,6 +17,8 @@ import app.morphe.patches.instagram.feed.ADD_PAGE_HEADER
 import app.morphe.patches.instagram.feed.NEW_POSTS_HEADER
 import app.morphe.patches.instagram.feed.emptiedPageHeaderPatch
 import app.morphe.patches.instagram.feed.guardNewPostsHeader
+import app.morphe.patches.instagram.feed.home.hideHomeFeedPatch
+import app.morphe.patches.instagram.feed.reels.hideFeedReelsPatch
 import app.morphe.patches.instagram.metaai.hideMetaAiPatch
 import app.morphe.patches.instagram.misc.extension.loadsString
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -523,7 +525,7 @@ class EmptyFeedEndTest {
 
     @Test
     fun everyPatchThatEmptiesAPageGuardsTheHeader() {
-        for (patch in listOf(hideSuggestedPostsPatch, hideAdsPatch, hideMetaAiPatch)) {
+        for (patch in listOf(hideSuggestedPostsPatch, hideHomeFeedPatch, hideAdsPatch, hideMetaAiPatch, hideFeedReelsPatch)) {
             assertTrue("${patch.name} can leave a page with no posts", emptiedPageHeaderPatch in patch.dependencies)
         }
     }

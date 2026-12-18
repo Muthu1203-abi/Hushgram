@@ -77,6 +77,25 @@ public class ReelFillTest {
         ReelFill.FITTED_WIDTHS.clear();
     }
 
+    /**
+     * 459 takes its 56 dp tab bar off a reel's height, so a reel run behind the pill still stopped at a black strip.
+     * The room goes to the reel while it runs behind the bar, and stays Instagram's otherwise.
+     */
+    @Test
+    public void aReelBehindTheTabBarGetsTheRoomInstagramKeepsForIt() {
+        int room = 154;
+        Settings.GLASS_TAB_BAR.save(true);
+        Settings.GLASS_TAB_BAR_FLOAT.save(true);
+        Settings.GLASS_TAB_BAR_REELS_BEHIND.save(false);
+        assertEquals("the reel stops above the bar", room, ReelFill.keptForTheTabBar(room));
+
+        Settings.GLASS_TAB_BAR_REELS_BEHIND.save(true);
+        assertEquals("the reel runs behind it", 0, ReelFill.keptForTheTabBar(room));
+
+        Settings.GLASS_TAB_BAR.save(false);
+        assertEquals("no glass bar to run behind", room, ReelFill.keptForTheTabBar(room));
+    }
+
     /** #618: a 1080x2340 phone, taller than 9:16, where a reel 1080 wide is 1920 tall. */
     private static final int PHONE_WIDTH = 1080;
     private static final int PHONE_HEIGHT = 2340;

@@ -65,6 +65,10 @@ public class GlassPaddedTabBarTest {
     private static final String[] TABS = {"feed_tab", "clips_tab", "direct_tab", "search_tab", "profile_tab"};
     /** Instagram's newer bar at 450 dpi, 64 dp, and its older one, 48 dp. */
     private static final int NEW_BAR = 181;
+    /** 88 dp, what 459 gave its bar on a phone that hides the gesture hint. */
+    private static final int ROOMY_BAR = 248;
+    /** 28 dp of padding under the tabs, what that phone's report read off the bar. */
+    private static final int ROOM_UNDER = 79;
     private static final int OLD_BAR = 135;
     /** The reporters' navigation bars at 450 dpi, and what Instagram's newer bar adds under its tabs over gestures. */
     private static final int THREE_BUTTON = 135;
@@ -243,8 +247,9 @@ public class GlassPaddedTabBarTest {
                     String where = height + ", navigation bar " + nav[0] + " + " + nav[1] + ", " + names.length + " tabs";
                     try (Bar host = new Bar(1080, NEW_BAR, true, nav[0], nav[1], 24, names)) {
                         host.apply();
+                        // A pixel either way: the cap on the whole bar rounded where the extra height on its own now does.
                         assertEquals(where + ": the bar's height", GlassTabBar.barHeightPx(height, NEW_BAR, host.density)
-                                + nav[0], host.bar.getHeight());
+                                + nav[0], host.bar.getHeight(), 1f);
                         RectF pill = host.pill();
                         assertTabsInTheMiddle(where, host, pill);
                         assertIconsFit(where, host);
@@ -280,6 +285,66 @@ public class GlassPaddedTabBarTest {
                     assertTrue(where + ": above the navigation bar", host.pill().bottom <= host.bar.getHeight() - GESTURE);
                 }
                 GlassTabBar.resetForTests();
+            }
+        }
+    }
+
+    /**
+     * 459 on a vivo with its gesture hint hidden: Instagram's bar is 88 dp tall and its 48 dp tabs sit at its bottom,
+     * or over a padding. The room around them took a Tall or Extra tall bar past the cap, so the pill stayed as tall as Standard.
+     */
+    @Test
+    public void aTallPillGrowsHoweverMuchRoomInstagramsBarKeepsOverItsTabs() {
+        for (GlassHeight height : new GlassHeight[]{GlassHeight.STANDARD, GlassHeight.TALL, GlassHeight.EXTRA_TALL}) {
+            for (boolean floating : new boolean[]{true, false}) {
+                for (int under : new int[]{GESTURE_EXTRA, ROOM_UNDER}) {
+                    glass(floating, false);
+                    Settings.GLASS_TAB_BAR_HEIGHT.save(height);
+                    String where = height + (floating ? ", floating" : ", docked") + ", " + under + " px under the tabs";
+                    try (Bar host = new Bar(1080, ROOMY_BAR, true, 0, under, 24, TABS)) {
+                        host.apply();
+                        int extra = height == GlassHeight.STANDARD ? 0 : host.dp(height == GlassHeight.TALL ? 8 : 16);
+                        assertEquals(where + ": the pill", TAB + extra, host.pill().height(), 2f);
+                        assertTabsInTheMiddle(where, host, host.pill());
+                        assertIconsFit(where, host);
+                    }
+                    GlassTabBar.resetForTests();
+                    TabIcons.resetForTests();
+                }
+            }
+        }
+    }
+
+    /**
+     * 459 stops its pager 56 dp above the window's foot, its theme's tab bar height, under a bar of 66 or 88 dp. Looked
+     * for by the bar's own height that margin was never found, and stayed as a black strip under every reel.
+     */
+    @Test
+    public void theScreensRunBehindAFloatingPillWhateverInstagramsBarMeasures() {
+        for (int barPx : new int[]{NEW_BAR, ROOMY_BAR}) {
+            for (boolean floating : new boolean[]{true, false}) {
+                glass(floating, false);
+                String where = barPx + " px bar" + (floating ? ", floating" : ", docked");
+                try (Bar host = new Bar(1080, barPx, true, 0, ROOM_UNDER, 24, TABS)) {
+                    int theme = host.dp(56);
+                    GlassTabBar.themeBarHeightForTests = theme;
+                    FrameLayout content = new FrameLayout(host.activity);
+                    content.setId(host.id(GlassTabBar.CONTENT));
+                    View pager = new View(host.activity);
+                    pager.setId(host.id(GlassTabBar.SWIPE_PAGER));
+                    FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT);
+                    params.bottomMargin = theme;
+                    host.root.addView(content, 0);
+                    host.root.addView(pager, 1, params);
+                    host.apply();
+                    assertEquals(where, floating ? 0 : theme,
+                            ((ViewGroup.MarginLayoutParams) pager.getLayoutParams()).bottomMargin);
+                } finally {
+                    GlassTabBar.themeBarHeightForTests = null;
+                }
+                GlassTabBar.resetForTests();
+                TabIcons.resetForTests();
             }
         }
     }

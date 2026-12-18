@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-import app.hushgram.extension.instagram.download.FeedDownloadButton;
 import app.hushgram.extension.shared.Logger;
 import app.hushgram.extension.shared.ResourceIdCache;
 import app.hushgram.extension.shared.Utils;
@@ -130,7 +129,7 @@ final class GhostTabStroke {
                 tints.put(tab, tint);
                 HookStatus.counted(ROUTE, SHOWN);
             }
-            tint.color = color(icon);
+            tint.color = Settings.GHOST_INDICATOR_COLOR.get().color;
             icon.setImageTintList(null);
             icon.setColorFilter(tint.color, PorterDuff.Mode.SRC_IN);
             icon.invalidate();
@@ -160,15 +159,11 @@ final class GhostTabStroke {
 
     private static boolean wanted(String tab) {
         if (tab == null || !Utils.settingsReady() || HushgramPause.isPaused()) return false;
+        // Instagram keeps its own tint: the theme's icon color in its place was black on a dark reel.
+        if (Settings.GHOST_INDICATOR_COLOR.get() == GhostIndicatorColor.INSTAGRAM) return false;
         if (!Settings.GHOST_TAB_TARGET.get().matches(tab) || !GhostModeEntry.offeredNow()) return false;
         List<BooleanSetting> switches = GhostMode.picked(GhostMode.switches(PatchFamily.inThisBuild()));
         return GhostMode.on(switches);
-    }
-
-    private static int color(View icon) {
-        GhostIndicatorColor tint = Settings.GHOST_INDICATOR_COLOR.get();
-        return tint == GhostIndicatorColor.INSTAGRAM
-                ? FeedDownloadButton.iconColor(icon.getContext()) : tint.color;
     }
 
     private static final class Tint {

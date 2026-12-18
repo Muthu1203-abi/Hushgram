@@ -10,6 +10,9 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.instagram.feed.FeedItemStandIns
 import app.morphe.patches.instagram.feed.FeedItemStandIns.assertFilteredBeforeReturn
 import app.morphe.patches.instagram.feed.FeedItemStandIns.instructions
+import app.morphe.patches.instagram.feed.reels.FILTER
+import app.morphe.patches.instagram.feed.reels.REEL_UNITS
+import app.morphe.patches.instagram.feed.reels.filterParsedFeedItems
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import org.junit.Assert.assertEquals
@@ -37,6 +40,29 @@ class FeedSuggestionsHookTest {
         val patched = context.mutableClassDefBy(FeedItemStandIns.ITEM)
         assertFilteredBeforeReturn("helper", patched.methods.single { it.name == "A02" }, SUGGESTIONS_FILTER)
         assertEquals("the other static helper was touched", 2, patched.methods.single { it.name == "A01" }.instructions().size)
+    }
+
+    /** With Hide Reels in the feed in too, the filter of the patch applied second takes the first one's answer. */
+    @Test
+    fun afterHideReelsInTheFeedBothFiltersAnswer() {
+        val context = PatchContexts.of(classes())
+
+        context.filterParsedFeedItems()
+        context.filterSuggestedFeedItems()
+
+        val helper = context.mutableClassDefBy(FeedItemStandIns.ITEM).methods.single { it.name == "A02" }
+        assertFilteredBeforeReturn("helper", helper, FILTER, SUGGESTIONS_FILTER)
+    }
+
+    @Test
+    fun appliedBeforeHideReelsInTheFeedBothFiltersAnswer() {
+        val context = PatchContexts.of(classes())
+
+        context.filterSuggestedFeedItems()
+        context.filterParsedFeedItems()
+
+        val helper = context.mutableClassDefBy(FeedItemStandIns.ITEM).methods.single { it.name == "A02" }
+        assertFilteredBeforeReturn("helper", helper, SUGGESTIONS_FILTER, FILTER)
     }
 
     @Test
@@ -95,13 +121,14 @@ class FeedSuggestionsHookTest {
 
     /**
      * In each declared build the item's kind enum names every suggestion unit, the suggested post
-     * and Threads' units, and the parse helper answers through the filter.
+     * and Threads' units, and the parse helper answers through both filters when both patches are in.
      */
     @Test
     fun eachDeclaredBuildFiltersTheParsedFeedItem() {
         for (fixture in FeedItemStandIns.fixtures()) {
             val context = PatchContexts.of(fixture.classes)
 
+            context.filterParsedFeedItems()
             context.filterSuggestedFeedItems()
 
             val before = fixture.helper
@@ -109,13 +136,13 @@ class FeedSuggestionsHookTest {
                 it.name == before.name && it.parameterTypes.map(Any::toString) == before.parameterTypes.map(Any::toString)
             }
             val returns = before.instructions().count { it.opcode == Opcode.RETURN_OBJECT }
-            assertEquals("${fixture.bundle.name}: helper size", before.instructions().size + 3 * returns, after.instructions().size)
-            assertFilteredBeforeReturn(fixture.bundle.name, after, SUGGESTIONS_FILTER)
+            assertEquals("${fixture.bundle.name}: helper size", before.instructions().size + 6 * returns, after.instructions().size)
+            assertFilteredBeforeReturn(fixture.bundle.name, after, FILTER, SUGGESTIONS_FILTER)
         }
     }
 
     private fun classes(
-        kindNames: List<String> = listOf("MEDIA", "AD", SUGGESTED_POST) + ACCOUNT_UNITS + THREADS_UNITS + SURVEY_UNITS + STORY_UNITS + SHOPPING_UNITS,
+        kindNames: List<String> = listOf("MEDIA", "AD", SUGGESTED_POST) + REEL_UNITS + ACCOUNT_UNITS + THREADS_UNITS + SURVEY_UNITS + STORY_UNITS + SHOPPING_UNITS,
         fetchNames: List<String> = listOf("COLD_START", "PULL_TO_REFRESH"),
     ) = FeedItemStandIns.classes(kindNames, fetchNames)
 }

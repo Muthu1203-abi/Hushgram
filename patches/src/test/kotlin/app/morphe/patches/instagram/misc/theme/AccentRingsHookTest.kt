@@ -27,10 +27,16 @@ import app.morphe.patches.instagram.stories.ring.RING_GROUP_COLORS
 import app.morphe.patches.instagram.stories.ring.RingGradient
 import app.morphe.patches.instagram.stories.ring.STOPS_PARAMETER
 import app.morphe.patches.instagram.stories.ring.StoryRingFixtures
+import app.morphe.patches.instagram.stories.ring.colorComposeRing
+import app.morphe.patches.instagram.stories.ring.colorComposeRingBrush
+import app.morphe.patches.instagram.stories.ring.colorGroupRing
+import app.morphe.patches.instagram.stories.ring.colorRingGradients
 import app.morphe.patches.instagram.stories.ring.findComposeRing
 import app.morphe.patches.instagram.stories.ring.findComposeRingBrush
 import app.morphe.patches.instagram.stories.ring.findGroupRing
+import app.morphe.patches.instagram.stories.ring.findRingBrush
 import app.morphe.patches.instagram.stories.ring.findRingGradients
+import app.morphe.patches.instagram.stories.ring.findRingGroup
 import app.morphe.patches.instagram.stories.ring.stopPairings
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -213,17 +219,51 @@ class AccentRingsHookTest {
         originals.assertGroupRing("alone", listOf(ACCENT_GROUP_RING))
     }
 
+    /** After Story ring size, the accent hook goes behind its guard, so the color picked under Ring color is what it's given. */
+    @Test
+    fun afterStoryRingSizeItsGuardStaysFirst() {
+        val context = PatchContexts.of(fixture())
+        val originals = Originals(context, context.findRingGradients(), context.findComposeRing(), context.findComposeRingBrush())
+        storyRingSize(context)
+        accentColor(context)
+
+        originals.assertBuilders("after", listOf(RING_COLORS, ACCENT_RING_COLORS))
+        originals.assertComposeRing("after", listOf(ACCENT_DEFAULT_RING, RING_DEFAULT_COLORS))
+        originals.assertSeenRing("after")
+        originals.assertBrush("after", listOf(ACCENT_RING_BRUSH, RING_BRUSH_COLORS))
+        originals.assertGroupRing("after", listOf(RING_GROUP_COLORS, ACCENT_GROUP_RING))
+    }
+
     /**
-     * In each declared build every ring takes the accent, the spinning ring around a group of profile
-     * pictures included (#187).
+     * Before Story ring size, its guard still ends up first in the ring view. On Compose screens the
+     * later patch's hook goes first, which draws the same ring either way: the accent hook answers
+     * a picked Ring color back, and Ring color answers back what it's given while none is picked.
      */
     @Test
-    fun eachDeclaredBuildTakesTheAccent() {
+    fun beforeStoryRingSizeItsGuardStillEndsFirst() {
+        val context = PatchContexts.of(fixture())
+        val originals = Originals(context, context.findRingGradients(), context.findComposeRing(), context.findComposeRingBrush())
+        accentColor(context)
+        storyRingSize(context)
+
+        originals.assertBuilders("before", listOf(RING_COLORS, ACCENT_RING_COLORS))
+        originals.assertComposeRing("before", listOf(RING_DEFAULT_COLORS, ACCENT_DEFAULT_RING))
+        originals.assertSeenRing("before")
+        originals.assertBrush("before", listOf(RING_BRUSH_COLORS, ACCENT_RING_BRUSH))
+        originals.assertGroupRing("before", listOf(ACCENT_GROUP_RING, RING_GROUP_COLORS))
+    }
+
+    /**
+     * In each declared build both patches take every ring in either order, the spinning ring around a
+     * group of profile pictures included (#187).
+     */
+    @Test
+    fun eachDeclaredBuildTakesBothInEitherOrder() {
         val versions = AppCompatibilities.instagram().single().targets.mapNotNull { it.version }.toSet()
         var checked = 0
         for (version in versions) {
             for (bundle in Fixtures.files { it.extension == "apks" && it.name.contains("-$version-") }) {
-                assertTrue("${bundle.name}: no group ring", takesAccent(bundle, bundle.name))
+                assertTrue("${bundle.name}: no group ring", takesBoth(bundle, bundle.name))
                 checked++
             }
         }
@@ -231,30 +271,53 @@ class AccentRingsHookTest {
     }
 
     @Test
-    fun eachOtherBuildTakesTheAccentToo() {
-        for (base in Fixtures.otherBuilds()) takesAccent(base, base.parentFile.name)
+    fun eachOtherBuildTakesBothInEitherOrderToo() {
+        for (base in Fixtures.otherBuilds()) takesBoth(base, base.parentFile.name)
     }
 
-    /** Accent color on [bundle]'s rings; whether it had a group ring to check. */
-    private fun takesAccent(bundle: File, label: String): Boolean {
+    /** Both patches in either order on [bundle]'s rings; whether it had a group ring to check. */
+    private fun takesBoth(bundle: File, label: String): Boolean {
         val classes = (StoryRingFixtures.composeRingClasses(bundle) + StoryRingFixtures.composeBrushClasses(bundle) +
             StoryRingFixtures.groupRingClasses(bundle) + FixtureDex.classes(bundle, setOf(GRADIENT_SPINNER)).values +
             ExtensionDex.classDef(ACCENT_RINGS)).distinctBy { it.type }
 
         val after = PatchContexts.of(classes)
         val afterOriginals = Originals(after, after.findRingGradients(), after.findComposeRing(), after.findComposeRingBrush())
+        storyRingSize(after)
         accentColor(after)
-        afterOriginals.assertBuilders("$label after", listOf(ACCENT_RING_COLORS))
-        afterOriginals.assertComposeRing("$label after", listOf(ACCENT_DEFAULT_RING))
+        afterOriginals.assertBuilders("$label after", listOf(RING_COLORS, ACCENT_RING_COLORS))
+        afterOriginals.assertComposeRing("$label after", listOf(ACCENT_DEFAULT_RING, RING_DEFAULT_COLORS))
         afterOriginals.assertSeenRing("$label after")
-        afterOriginals.assertBrush("$label after", listOf(ACCENT_RING_BRUSH))
-        afterOriginals.assertGroupRing("$label after", listOf(ACCENT_GROUP_RING))
+        afterOriginals.assertBrush("$label after", listOf(ACCENT_RING_BRUSH, RING_BRUSH_COLORS))
+        afterOriginals.assertGroupRing("$label after", listOf(RING_GROUP_COLORS, ACCENT_GROUP_RING))
+
+        val before = PatchContexts.of(classes)
+        val beforeOriginals = Originals(before, before.findRingGradients(), before.findComposeRing(), before.findComposeRingBrush())
+        accentColor(before)
+        storyRingSize(before)
+        beforeOriginals.assertBuilders("$label before", listOf(RING_COLORS, ACCENT_RING_COLORS))
+        beforeOriginals.assertComposeRing("$label before", listOf(RING_DEFAULT_COLORS, ACCENT_DEFAULT_RING))
+        beforeOriginals.assertSeenRing("$label before")
+        beforeOriginals.assertBrush("$label before", listOf(RING_BRUSH_COLORS, ACCENT_RING_BRUSH))
+        beforeOriginals.assertGroupRing("$label before", listOf(ACCENT_GROUP_RING, RING_GROUP_COLORS))
         return afterOriginals.group != null
     }
 
     private fun refuses(why: String, classes: List<ClassDef>) {
         val refusal = assertThrows(PatchException::class.java) { PatchContexts.of(classes).findAccentRings() }
         assertTrue("refused for another reason: ${refusal.message}", refusal.message.orEmpty().startsWith(why))
+    }
+
+    /** What Story ring size does to the same rings, in its order: everything found, then the hooks. */
+    private fun storyRingSize(context: BytecodePatchContext) {
+        val gradients = context.findRingGradients()
+        val ring = context.findComposeRing()
+        val brush = context.findRingBrush()
+        val group = context.findRingGroup()
+        context.colorRingGradients(gradients)
+        context.colorComposeRing(ring, RING_DEFAULT_COLORS)
+        brush?.let { context.colorComposeRingBrush(it, RING_BRUSH_COLORS) }
+        group?.let { context.colorGroupRing(it, RING_GROUP_COLORS, RING_GROUP_BOXED_COLORS) }
     }
 
     private fun accentColor(context: BytecodePatchContext) {

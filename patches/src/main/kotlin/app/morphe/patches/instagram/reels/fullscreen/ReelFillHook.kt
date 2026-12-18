@@ -28,6 +28,7 @@ import app.morphe.patches.instagram.misc.extension.requireLocals
 import app.morphe.patches.instagram.misc.extension.requireParameterIntact
 import app.morphe.patches.instagram.misc.extension.requireThisIntact
 import app.morphe.patches.instagram.misc.extension.uniqueMethod
+import app.morphe.patches.instagram.reels.profiletabbar.MODAL_ACTIVITY
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -172,6 +173,53 @@ internal fun BytecodePatchContext.fitReelScreen() {
             return v0
         """,
         ExternalLabel("instagram", decision.getInstruction(0)),
+    )
+}
+
+internal const val TAB_BAR_ROOM_HOOK = "$EXTENSION_PACKAGE/reels/ReelFill;->keptForTheTabBar(I)I"
+
+/**
+ * The method that answers how much of the screen's height the Reels viewer leaves free under a reel, 0Akr.A00 on 459's
+ * 386513489: the static one taking its own class that asks whether the viewer's activity is a ModalActivity, which has
+ * no tab bar.
+ */
+internal object ReelBottomRoomFingerprint : Fingerprint(
+    returnType = "I",
+    custom = { method, _ ->
+        AccessFlags.STATIC.isSet(method.accessFlags) &&
+            method.parameterTypes.map { it.toString() } == listOf(method.definingClass) &&
+            method.implementation?.instructions?.any {
+                it.opcode == Opcode.INSTANCE_OF && (it as ReferenceInstruction).reference.toString() == MODAL_ACTIVITY
+            } == true
+    },
+)
+
+/**
+ * Lets a reel run behind the tab bar on 459, whose viewer takes the bar's height, read from the theme, off each reel.
+ * Right after that read, the method's one call taking a Context and an attribute, [TAB_BAR_ROOM_HOOK] answers the
+ * height to keep.
+ */
+internal fun BytecodePatchContext.giveReelsTheTabBarsRoom() {
+    val method = uniqueMethod(FULL_SCREEN_BARS_PATCH, "reel bottom room", ReelBottomRoomFingerprint)
+    val code = method.implementation?.instructions?.toList().orEmpty()
+    val read = code.indices.singleOrNull {
+        code[it].opcode == Opcode.INVOKE_STATIC &&
+            (code[it] as ReferenceInstruction).reference.toString().endsWith("(Landroid/content/Context;I)I")
+    } ?: throw PatchException("$FULL_SCREEN_BARS_PATCH: the reel bottom room doesn't read the tab bar's height once")
+    val result = code.getOrNull(read + 1)
+    if (result?.opcode != Opcode.MOVE_RESULT) {
+        throw PatchException("$FULL_SCREEN_BARS_PATCH: the reel bottom room drops the tab bar's height")
+    }
+    val height = (result as OneRegisterInstruction).registerA
+    if (height > 15) {
+        throw PatchException("$FULL_SCREEN_BARS_PATCH: the tab bar's height is in v$height, past what an invoke names")
+    }
+    method.addInstructions(
+        read + 2,
+        """
+            invoke-static { v$height }, $TAB_BAR_ROOM_HOOK
+            move-result v$height
+        """,
     )
 }
 

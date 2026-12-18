@@ -294,3 +294,40 @@ private fun Instruction.calls(definingClass: String, name: String): Boolean =
 private fun Method.code(): List<Instruction> = readOnly().implementation?.instructions?.toList().orEmpty()
 
 private fun Method.where(): String = "$definingClass->$name"
+
+/**
+ * HushGram's mark on the screen Android shows while Instagram starts. Included in the default
+ * selection with its switch off.
+ *
+ * Android draws that screen itself, from the launch theme, before any of Instagram's code runs, and
+ * takes it down at Instagram's first frame. Instagram's launcher activities wear
+ * [INSTAGRAM_LAUNCH_THEME]. The patch adds a theme of its own next to that one, and the extension, on
+ * Android 13 and newer, tells Android to use it for later starts while the switch is on
+ * (Activity.getSplashScreen().setSplashScreenTheme). Android keeps the answer itself, so the switch
+ * costs a start nothing. Android 12 and older only ever use the manifest's theme, so they keep
+ * Instagram's screen. With its child switch on, the extension hands Android the version of the theme
+ * filled with the accent color instead (#528).
+ *
+ * 451's main screen can follow Android's screen with Instagram's own logo animation, which put
+ * Instagram's logo and "from Meta" on a gray screen right after HushGram's (#5). The patch passes
+ * both of the main screen's answers on whether to run it through the extension, which skips it while
+ * the switch is on, so HushGram's screen goes straight to Instagram's first frame.
+ */
+@Suppress("unused")
+val launchScreenPatch = bytecodePatch(
+    name = "HushGram launch screen",
+    description = "Shows HushGram's logo instead of Instagram's on the screen you see while Instagram starts, on " +
+        "Android 13 and newer, and can fill that screen with your accent color. Starts off. Turn it on in " +
+        "HushGram settings > Layout.",
+    default = true,
+) {
+    category("Settings")
+    dependsOn(settingsPatch, instagramExtensionPatch, launchThemePatch)
+    compatibleWith(*AppCompatibilities.instagram())
+
+    execute {
+        requireStatusMethod("launchScreen")
+        skipInstagramLogo()
+        enableStatus("launchScreen")
+    }
+}

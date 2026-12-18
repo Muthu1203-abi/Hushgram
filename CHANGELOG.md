@@ -4,10 +4,6 @@ Every HushGram release, newest first.
 
 ## Unreleased
 
-### Removed
-
-* 46 patches this build does not use, such as Data saver, Call blocker and Hide the Reels tab. Their switches are gone from HushGram settings too.
-
 ### Features
 
 * `Where story buttons sit` under Stories can move Mark as seen and Download into a story's three-dot menu, with Mark as seen first. `Where the mention pill goes` can put the mention count there too. Asked for in #1012.
@@ -37,6 +33,9 @@ Every HushGram release, newest first.
 
 ### Bug Fixes
 
+* `Ghost mode button color` sits with Ghost mode under Ads and privacy, and settings backups keep it. It went missing with `Hide the Reels tab`.
+* `Tab bar height` set to Tall or Extra tall works on Instagram's newer, taller tab bar. The glass tab bar stayed at its Standard height there.
+* `Run Reels behind the tab bar` fills the screen down to the bottom again on Instagram's newer tab bar. A black strip stayed behind the glass tab bar.
 * `Swipe through liked reels` keeps to the order you liked reels in and goes on to the last one. It used to mix them up and stop after about 20. Reported in #1143.
 * Photos and carousels with a song no longer show black in Reels with `Hide the cover before a reel plays` on. Reported in #1028.
 * A reel's sound no longer carries on under a photo in the reels window with `Photos and carousels in the reels window` on. Reported in #1006.

@@ -461,3 +461,41 @@ internal fun BytecodePatchContext.hideTranslatePill(site: TranslatePillSite) {
 
 private fun Method.code(): List<Instruction> = readOnly().implementation?.instructions?.toList().orEmpty()
 private fun Instruction.reference() = (this as? ReferenceInstruction)?.reference
+
+/**
+ * Takes the song, the place, suggestions and the other labels off the line under the author of
+ * feed posts and reels (#771), each with its own switch and its own pick of which of those go. See
+ * HeaderLine in the extension. Sponsored and Paid partnership stay, and a label left on the line
+ * shows by itself rather than taking turns. In the default selection with both switches off.
+ */
+@Suppress("unused")
+val hideHeaderLinePatch = bytecodePatch(
+    name = "Hide the line under names",
+    description = "Takes the song, the place, suggestions and the other labels off the line under the " +
+        "name on posts in your feed and on reels, and `What to hide under names` picks which of them go. " +
+        "Sponsored and Paid partnership stay, and a label you leave shows by itself. `Hide AI labels under names` " +
+        "takes only the AI labels off, on posts and reels. Starts off. " +
+        "Turn it on in HushGram settings > Feed and Reels.",
+) {
+    category("Interaction")
+    dependsOn(settingsPatch, instagramExtensionPatch)
+    compatibleWith(*AppCompatibilities.instagram())
+
+    execute {
+        requireStatusMethod(HEADER_LINE_STATUS)
+        val feed = findHeaderLine()
+        val reels = findReelLine()
+        // The caption's Translate with AI offer (#787) is a part of its own: a build without its pill
+        // builder keeps the line under names and only loses that one.
+        val pill = try {
+            findTranslatePill()
+        } catch (unknown: PatchException) {
+            patchLog.warning("${unknown.message}. Hide AI labels under names leaves the Translate with AI offer on captions.")
+            null
+        }
+        hideHeaderLine(feed)
+        hideReelLine(reels)
+        pill?.let { hideTranslatePill(it) }
+        enableStatus(HEADER_LINE_STATUS)
+    }
+}
