@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T12:00:00",
-  "description": "## 0.0.24-4 (Muthu build)\n\nBuilt from Muthu1203-abi/Hushgram on HushGram 0.0.24, synced with SysAdminDoc/HushGram up to 58f9c0f93. For Instagram 458.0.0.58.163.\n\n* Now for Instagram 458.0.0.58.163. Get that version before patching.\n* Swipe through liked reels from HushGram (#1143) replaces Continue through liked Reels. A reel opened from Likes swipes on through your liked reels, skipping photos and carousels. Starts off, under Reels.\n* Everything else HushGram added up to 58f9c0f93.",
-  "download_url": "https://github.com/Muthu1203-abi/Hushgram/releases/download/v0.0.24-4/patches-0.0.24.mpp",
+  "created_at": "2026-12-18T12:00:00",
+  "description": "## 0.0.24-5 (Muthu build)\n\nBuilt from Muthu1203-abi/Hushgram on HushGram 0.0.24. For Instagram 458.0.0.58.163.\n\n* Swipe through liked reels goes on through your liked reels using Instagram's own liked request, newest first, skipping photos and carousels.\n* A reel far down Likes goes on at once with the reels the grid has loaded, and the next one opened there doesn't search your likes again.",
+  "download_url": "https://github.com/Muthu1203-abi/Hushgram/releases/download/v0.0.24-5/patches-0.0.24.mpp",
   "signature_download_url": "",
-  "version": "0.0.24-4"
+  "version": "0.0.24-5"
 }
