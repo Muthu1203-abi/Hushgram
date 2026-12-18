@@ -146,6 +146,7 @@ final class LikedPages {
             if (at >= 0) {
                 reversed = reversed(SeenReels.key(kept.ids.get(at)));
                 if (reversed) {
+                    newerThan(kept, at);
                     ended = true;
                 } else {
                     for (int i = at + 1; i < kept.ids.size(); i++) {
@@ -167,7 +168,7 @@ final class LikedPages {
             int queued = ready.size();
             boolean other = reversed;
             Logger.printDebug(() -> "Liked reels: found among the " + read + " reels read before, "
-                    + (other ? "but Likes is sorted oldest first, so the grid's reels are all"
+                    + (other ? "Likes is sorted oldest first, " + queued + " newer ones ready after the grid's"
                     : queued + " ready after it" + (last ? ", the last of your likes" : "")));
             return;
         }
@@ -183,11 +184,23 @@ final class LikedPages {
 
     /**
      * Whether a viewer opened with more than the tapped reel met [key], one of them, before the tapped
-     * one: Likes on screen is sorted oldest first, the other way from Instagram's request, so the reels
-     * after the grid's aren't the next ones on screen.
+     * one: Likes on screen is sorted oldest first, the other way from Instagram's request. The reels
+     * next on screen after the grid's are then the ones liked after the newest of them, which the
+     * request answered before it: see {@link #newerThan}.
      */
     private boolean reversed(@Nullable String key) {
         return opened.size() > 1 && key != null && !key.equals(tappedKey);
+    }
+
+    /**
+     * Readies the likes read before the one at [at] in [likes], nearest first: with Likes sorted oldest
+     * first, the ones that come after the grid's on screen, in the screen's order.
+     */
+    private void newerThan(Known likes, int at) {
+        for (int i = at - 1; i >= 0; i--) {
+            String id = likes.ids.get(i);
+            if (seen.add(SeenReels.key(id))) ready.add(id);
+        }
     }
 
     /** Starts loading the likes after [tapped], the one reel its viewer opened with, each page read by [pages] from what asks for it. */
@@ -313,7 +326,12 @@ final class LikedPages {
             if (!found) {
                 found = starts.contains(key);
                 if (found && reversed(key)) {
-                    end("Likes is sorted oldest first, so the grid's reels are all");
+                    // Every like newer than the grid's was read on the way here: they come next, oldest first.
+                    synchronized (reading) {
+                        newerThan(reading, reading.indexOfAny(Collections.singleton(key)));
+                    }
+                    if (!ready.isEmpty()) notifyAll();
+                    end("Likes is sorted oldest first, the " + ready.size() + " liked since the grid's come next");
                     return true;
                 }
             } else if (seen.add(key)) {
